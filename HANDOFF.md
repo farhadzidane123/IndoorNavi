@@ -6,7 +6,7 @@ Updated: 2026-12-21
 
 IndoorNavi is a Next.js App Router application using TypeScript and Supabase. The current increment covers authentication, public bilingual room search, room details, and a seeded room directory with timetable information.
 
-The latest `sprint-1-room-details` work, including the timetable-grid improvements, has been merged into `main`. The merge was clean. The main branch now includes the changes that were previously only on that sprint branch.
+The latest `sprint-1-room-details` work, including the timetable-grid improvements, has been merged into `main`. Sprint 2 routing foundation is implemented and verified with the user's authorization; real floor-plan and graph data remain pending.
 
 ## Implemented
 
@@ -16,6 +16,7 @@ The latest `sprint-1-room-details` work, including the timetable-grid improvemen
 - **Directory and room details:** Seed data covers 45 confirmed rooms across six floors. Room detail pages show directory facts and a weekly timetable. The timetable display handles multi-hour and overlapping entries, and adds weekend columns when records exist.
 - **Timetable source:** Semester I 2026/2027 data is based on the supplied room timetable PDF and is seeded for matching confirmed rooms. The migration and repeatable seed are in `supabase/migrations/` and `supabase/seed.sql`.
 - **Database foundation:** Migrations define profiles, rooms, floors, map/navigation tables, bookings, timetables, and related RLS/schema rules.
+- **3.3/3.4/3.6 Routing foundation:** `lib/routing/` validates application graph snapshots, finds directed weighted routes with `ngraph.path`, and returns floor segments, distance, time, and landmark directions. Tests use synthetic graphs only. The planner is not connected to the database or a navigation page. See `docs/routing.md` for the contract and provisional timing values.
 
 ## Not implemented yet
 
@@ -28,13 +29,13 @@ The latest `sprint-1-room-details` work, including the timetable-grid improvemen
 
 ## Known issues and follow-ups
 
-1. `PROJECT_CONTEXT.md` now records Sprint 1 as implemented with verification pending. Close the sprint only after the remaining validation passes.
+1. `PROJECT_CONTEXT.md` records Sprint 2 routing foundation work in progress. Sprint 1 automated checks, hosted public HTTP checks, and user-reported auth/mobile checks passed; PDF accuracy and a separate fresh-install replay remain deferred follow-ups.
 2. A placeholder-only `.env.example` is now supplied, and `.gitignore` preserves its exception while ignoring local environment files. The README uses `npm ci` for locked dependency installation and includes a Sprint 1 smoke-test procedure. Never commit real environment values.
 3. Before exposing booking cancellation, review the booking update policy in the initial schema migration: the current own-row update policy does not constrain updates to a cancellation-only transition. Enforce the intended transition in the database or a trusted server-side operation.
 4. The timetable is a manually supplied semester snapshot. Verify it against the current source before relying on it; rooms absent from the source remain unknown, not available. Do not add PDF-only rooms such as MM7, MM8, or MS1 to the confirmed directory without confirmation.
 5. The bridge directory entries (`LINK-A-TO-B` and `LINK-B-TO-A`) are landmarks only; the physical connection still needs to be represented correctly in future graph data.
 6. `.env.local` is a local ignored file. Do not inspect, copy, or commit its values.
-7. The production build and end-to-end checks against a configured Supabase project have not been run; complete them before treating the app as deployment-verified.
+7. The production build passes. Hosted HTTP smoke checks and user-reported auth/mobile checks passed; comprehensive browser end-to-end automation and production deployment verification have not been performed.
 
 ## Local setup and commands
 
@@ -55,7 +56,13 @@ Use the `.cmd` shim in Windows PowerShell if execution policy prevents running `
 
 ## Verification snapshot
 
-On 2026-12-21, setup/documentation changes were reviewed with `git diff --check` and environment-file ignore checks. Runtime validation is blocked: Node.js and npm are not on PATH or in the standard Windows installation locations, and `node_modules` is absent. `npm.cmd ci` could not start because the command was not found. Tests, type-check, lint, production build, clean database setup, PDF comparison, and browser/Supabase smoke tests have not been rerun. No `.env.local` values were inspected.
+Sprint 2 routing foundation verification on 2026-12-21: `npm.cmd test` passed all 33 tests (24 routing tests plus the existing 9); `npm.cmd run typecheck`, `npm.cmd run lint` (no warnings), `npm.cmd run build`, and `git diff --check` passed. No dependencies or database schema/data were changed. TypeScript now permits explicit .ts import extensions under the existing noEmit configuration so the same routing modules run in Next.js and the native Node test runner. The production build regenerated the tracked next-env.d.ts imports from dev type paths to build type paths.
+
+Read-only hosted database checks on 2026-12-21 confirmed six floors with the correct blocks, levels (0, 2, 3), and labels; 45 rooms with both bilingual names and matching floor/block assignments; and 180 timetable entries. MM7, MM8, and MS1 are absent. The existing hosted setup is confirmed; a separate fresh-install migration replay has not been run and is not required to continue development. No database reset or writes were performed.
+
+On 2026-12-21, read-only HTTP smoke checks against the configured Supabase project passed: MM1 was returned for code, Malay, English, and mixed-language queries; its detail page returned HTTP 200 and included a timetable; unmatched search showed an empty state; an unknown room returned HTTP 404; and signed-out requests to /account, /bookings, and /admin redirected to login with return paths. Initial search failures were resolved by restarting the development server with network permission; no application code changed. The user subsequently reported successful signup, sign-out, and sign-in in the browser, successful authenticated account access, and denied admin access for the student account; these are user-verified results. The user also reported successful mobile use on a phone. Timetable PDF comparison and a separate fresh-install migration replay remain unverified; the existing hosted setup has been confirmed separately.
+
+On 2026-12-21, Node.js v26.15.1 LTS and npm 11.21.3 were installed. Locked dependencies were installed successfully with `npm.cmd ci --fetch-retries=0 --fetch-timeout=30000 --no-audit --no-fund`. All 9 tests, type-check, lint, and the production build passed. Setup/documentation changes also passed `git diff --check` and environment-file ignore checks. This initial pass preceded the hosted database and browser smoke checks recorded above. PDF comparison and a separate fresh-install replay remain deferred. npm reported an ESLint 9 deprecation warning; dependency versions were not changed.
 
 On `sprint-1-room-details` immediately before merging into `main`:
 
@@ -66,8 +73,8 @@ On `sprint-1-room-details` immediately before merging into `main`:
 
 ## Suggested next steps
 
-1. Make Node.js and npm available, run `npm.cmd ci`, and rerun tests, type-check, lint, and production build. Verify a clean development database setup with migrations and seed data.
-2. Smoke-test signup, sign-in, public search, and room details against Supabase; confirm seeded timetable entries against the source PDF.
-3. Obtain and validate floor-plan assets and coordinates before implementing map and navigation features.
+1. Existing hosted setup, local automated checks, and the production build are verified. A separate fresh-install migration replay is optional follow-up validation, not a prerequisite for continued development.
+2. Timetable accuracy against the source PDF remains a deferred check. Existing auth, public search, room detail, and mobile smoke checks are recorded above.
+3. Obtain and validate floor-plan assets, graph coordinates, and measured distances before connecting the routing library to real faculty navigation. Generate database types for the adapter and replace cached planners whenever the graph snapshot changes.
 4. Before implementing bookings, tighten and test database authorization and cancellation transitions, then build availability, booking, and history flows.
 5. Keep the project roadmap and this handoff aligned with future merges.

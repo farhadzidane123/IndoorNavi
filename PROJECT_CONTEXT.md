@@ -430,19 +430,19 @@ create table timetables (
 ## 7. Sprint Roadmap & Build Guardrails
 
 **Methodology:** Agile. Each sprint runs Planning → Design → Development → Testing → Review. Each sprint delivers a working increment that is demonstrated and tested.
-**Current build status (2026-12-21):** Sprint 1 is partially implemented. Authentication, public bilingual room search, room details, and a seeded Semester I timetable are implemented. Capacity, facilities, and live room availability are not provided or verified. The production build and end-to-end checks against a configured Supabase project have not been run. See [HANDOFF.md](./HANDOFF.md) for the implementation and verification snapshot.
+**Current build status (2026-12-21):** Sprint 2 is in progress with explicit user authorization; its routing foundation is implemented. All 33 tests, type-check, lint, and the production build pass. Sprint 1 authentication, public bilingual room search, room details, and a seeded Semester I timetable are implemented. Local automated checks, hosted public HTTP smoke checks, and user-reported auth/mobile checks passed. Capacity, facilities, live availability, timetable PDF accuracy, and production deployment verification remain outstanding. See [HANDOFF.md](./HANDOFF.md) for the implementation and verification snapshot.
 **Progress markers:** `[x]` implemented in code/data; `[~]` partial or not fully verified; `[ ]` not started. Implementation does not imply production verification.
 **Timeline:** Development Sprints in Weeks 11–12, then Testing & Deployment through Jan 2027.
 
 ### Sprint 1: Foundation, Access, Search — Partially implemented
-- `[~]` Next.js + Supabase foundation is in place; Vercel deployment and shadcn/ui adoption are not verified. A placeholder-only `.env.example` is supplied and setup instructions are updated; clean setup and runtime verification remain pending.
-- `[x]` **1.0** Login, signup, logout, `profiles`, RLS policies, and route protection are implemented; configured-project end-to-end behavior is not verified.
+- `[~]` Next.js + Supabase foundation is in place; Vercel deployment and shadcn/ui adoption are not verified. A placeholder-only `.env.example` is supplied; local automated checks, the production build, and hosted database/public HTTP checks pass. A separate fresh-install replay is deferred.
+- `[x]` **1.0** Login, signup, logout, `profiles`, RLS policies, and route protection are implemented. The user verified auth, account access, and student admin denial against the configured project; signed-out redirects passed HTTP checks.
 - `[~]` **2.0** Public bilingual room search, suggestions, room details, and a static timetable are implemented. Capacity, facilities, and live status are unavailable.
 - `[x]` Seed data covers the confirmed room directory and matching Semester I timetable entries from the supplied PDF; this is a fixed snapshot, not live timetable data.
 
-### Sprint 2: Navigation — Not started
+### Sprint 2: Navigation — Routing foundation in progress
 - `[ ]` **3.0** Interactive 2D SVG map (2 blocks, all floors) with `react-zoom-pan-pinch`.
-- `[ ]` `ngraph.path` routing, landmark step-by-step directions, and estimated walking time.
+- `[~]` **3.3/3.4/3.6** `ngraph.path` routing, floor segments, landmark directions, and configurable walking-time estimates are implemented and tested with synthetic graphs. Database loading, measured faculty graph data, UI integration, and timing calibration remain pending. See `docs/routing.md`.
 - `[ ]` QR deep links (`/navigate?start=`) and optional `html5-qrcode` scanner.
 - `[ ]` Timetable → room links (`3.5`).
 

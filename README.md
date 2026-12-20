@@ -34,3 +34,7 @@ Use a configured development Supabase project with all migrations and the seed a
 6. Repeat public search and room details at a 360px viewport; check that suggestions, links, and timetable scrolling remain usable.
 
 Record results in `HANDOFF.md`. Automated tests do not replace these database and browser checks.
+
+## Sprint 2 routing foundation
+
+The routing library implements weighted paths, directions, floor segments, and provisional walking-time estimates. It is tested using synthetic graphs; real floor-plan data and the navigation UI remain pending. See [the routing guide](docs/routing.md) for the input contract, configuration, and integration details.

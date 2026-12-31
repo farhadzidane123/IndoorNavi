@@ -472,6 +472,30 @@ test("full FCSIT 6-floor graph reaches all 45 confirmed rooms and verifies SVGs"
     assert.equal(stepFreeMm1.route.crossesBridge, true);
   }
 
+  // MM1 -> BK1 goes straight down Blok A Main Staircase in normal mode, and has no step-free path (ground link has steps)
+  const bk1 = fixture.roomBindings.find((r) => r.code === "BK1");
+  assert.ok(bk1);
+  const directMm1Bk1 = computeRoute(
+    graphData,
+    mm1.graph_node_id,
+    bk1.graph_node_id,
+    { accessibleOnly: false },
+  );
+  assert.equal(directMm1Bk1.ok, true);
+  if (directMm1Bk1.ok) {
+    assert.equal(directMm1Bk1.route.usesStairs, true);
+    assert.equal(directMm1Bk1.route.crossesBridge, false);
+    assert.ok(directMm1Bk1.route.totalDistanceMeters < 50);
+  }
+
+  const stepFreeMm1Bk1 = computeRoute(
+    graphData,
+    mm1.graph_node_id,
+    bk1.graph_node_id,
+    { accessibleOnly: true },
+  );
+  assert.equal(stepFreeMm1Bk1.ok, false);
+
   // Blok A Aras Tiga (BK2) has no lift access so step-free mode returns no_path
   const bk2 = fixture.roomBindings.find((r) => r.code === "BK2");
   assert.ok(bk2);

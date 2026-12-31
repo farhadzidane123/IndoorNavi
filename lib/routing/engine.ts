@@ -403,6 +403,18 @@ export function computeRoute(
       ) {
         return true;
       }
+      // Ground-level inter-block link (Blok A Aras Bawah <-> Blok B Aras Bawah) has steps and no ramp
+      const fromFloor = floorsById.get(fromData.floor_id);
+      const toFloor = floorsById.get(toData.floor_id);
+      if (
+        fromFloor &&
+        toFloor &&
+        fromFloor.block !== toFloor.block &&
+        fromFloor.level === 0 &&
+        toFloor.level === 0
+      ) {
+        return true;
+      }
       return false;
     },
     distance(
@@ -443,7 +455,7 @@ export function computeRoute(
       ok: false,
       reason: "no_path",
       message: options.accessibleOnly
-        ? "No step-free route was found between these points (Blok A upper floors only have stair access). Try disabling the step-free filter."
+        ? "No step-free route is available between these points (Blok A has no lift and the ground inter-block walkway has steps). Try disabling the step-free filter."
         : "No walkable route was found between the selected points.",
     };
   }

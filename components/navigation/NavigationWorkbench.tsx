@@ -892,13 +892,27 @@ export function NavigationWorkbench({
               />
             </div>
           ) : (
-            <p
-              className="mt-4 rounded-2xl border border-amber-400/35 bg-amber-950/50 px-4 py-3 text-sm text-amber-100"
+            <div
+              className="mt-4 space-y-3 rounded-2xl border border-amber-400/35 bg-amber-950/50 px-4 py-3 text-sm text-amber-100"
               role="alert"
             >
-              {(routeResult && !routeResult.ok ? routeResult.message : null) ??
-                "One of the selected locations is not yet linked to a navigation graph node."}
-            </p>
+              <p>
+                {(routeResult && !routeResult.ok ? routeResult.message : null) ??
+                  "One of the selected locations is not yet linked to a navigation graph node."}
+              </p>
+              {accessibleOnly ? (
+                <button
+                  className="fin-btn-primary min-h-9 rounded-xl px-3.5 text-xs font-semibold text-white"
+                  onClick={() => {
+                    setAccessibleOnly(false);
+                    setActiveStepIndex(null);
+                  }}
+                  type="button"
+                >
+                  Switch to standard route (with stairs)
+                </button>
+              ) : null}
+            </div>
           )}
         </section>
       </div>

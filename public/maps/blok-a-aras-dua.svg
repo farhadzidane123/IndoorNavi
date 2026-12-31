@@ -29,26 +29,22 @@
   <g id="layer-rooms">
     <g id="room-CCNA" data-room-code="CCNA" data-category="lab" class="fin-room-shape">
       <polygon points="66,44 286,44 286,297 66,297" fill="#1e3a5f" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="286" cy="79.4" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
-      <circle cx="96.8" cy="297" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
+      <circle cx="253" cy="297" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
       <text x="176" y="174" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">CCNA</text>
     </g>
     <g id="room-MM2" data-room-code="MM2" data-category="lab" class="fin-room-shape">
       <polygon points="331,44 433,44 433,282 331,282" fill="#1e3a5f" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="359.6" cy="44" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
-      <circle cx="404.4" cy="282" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
+      <circle cx="382" cy="282" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
       <text x="382" y="166.5" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">MM2</text>
     </g>
     <g id="room-LAB-ADVANCED" data-room-code="LAB-ADVANCED" data-category="lab" class="fin-room-shape">
       <polygon points="436,44 538,44 538,282 436,282" fill="#1e3a5f" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="509.4" cy="44" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
-      <circle cx="464.6" cy="282" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
+      <circle cx="487" cy="282" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
       <text x="487" y="166.5" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">LAB-ADV</text>
     </g>
     <g id="room-MM1" data-room-code="MM1" data-category="lab" class="fin-room-shape">
       <polygon points="581,44 786,44 786,292 581,292" fill="#1e3a5f" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="597.4" cy="44" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
-      <circle cx="769.6" cy="292" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
+      <circle cx="611.8" cy="292" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
       <text x="683.5" y="171.5" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">MM1</text>
     </g>
     <g id="room-LINK-A-TO-B" data-room-code="LINK-A-TO-B" data-category="bridge" class="fin-room-shape">

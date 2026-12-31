@@ -483,29 +483,64 @@ export function FloorMap3DViewer({
         const isVoid = p.label === "Void";
 
         if (isStairs && p.poly.length === 4) {
-          // Prominent 3D stepped staircase with railings
-          const flightH = exploded ? 76 : 68;
-          add3DStaircase(
-            floorGroup,
-            p.poly,
-            flightH,
-            stairTreadMat,
-            railMat,
-            postMat,
-          );
-          if (showLabels) {
-            const xs = p.poly.map(([x]) => x!);
-            const zs = p.poly.map(([, z]) => z!);
-            const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-            const cz = (Math.min(...zs) + Math.max(...zs)) / 2;
-            const sprite = makeTextSprite(
-              "STAIRS",
-              "rgba(120, 53, 15, 0.92)",
-              "rgba(251, 191, 36, 0.9)",
-              "#fef3c7",
+          const xs = p.poly.map(([x]) => x!);
+          const zs = p.poly.map(([, z]) => z!);
+          const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+          const cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+
+          if (gf.level === 3) {
+            // Top floor (Aras Tiga): render recessed stairwell landing + 3D safety railings (no stairs above roof)
+            const landing = new THREE.Mesh(
+              makeExtrudedPoly(p.poly, 2.5),
+              stairTreadMat,
             );
-            sprite.position.set(cx, flightH + 26, cz);
-            floorGroup.add(sprite);
+            landing.position.y = 0.5;
+            floorGroup.add(landing);
+
+            for (let i = 0; i < p.poly.length; i += 1) {
+              const [x1, z1] = p.poly[i]!;
+              const [x2, z2] = p.poly[(i + 1) % p.poly.length]!;
+              addRailingSegment(
+                floorGroup,
+                new THREE.Vector3(x1!, 1, z1!),
+                new THREE.Vector3(x2!, 1, z2!),
+                24,
+                railMat,
+                postMat,
+              );
+            }
+
+            if (showLabels) {
+              const sprite = makeTextSprite(
+                "STAIRS ↓",
+                "rgba(120, 53, 15, 0.92)",
+                "rgba(251, 191, 36, 0.9)",
+                "#fef3c7",
+              );
+              sprite.position.set(cx, 40, cz);
+              floorGroup.add(sprite);
+            }
+          } else {
+            // Ascending 3D stepped staircase with dual sloped handrails
+            const flightH = exploded ? 76 : 68;
+            add3DStaircase(
+              floorGroup,
+              p.poly,
+              flightH,
+              stairTreadMat,
+              railMat,
+              postMat,
+            );
+            if (showLabels) {
+              const sprite = makeTextSprite(
+                "STAIRS",
+                "rgba(120, 53, 15, 0.92)",
+                "rgba(251, 191, 36, 0.9)",
+                "#fef3c7",
+              );
+              sprite.position.set(cx, flightH + 26, cz);
+              floorGroup.add(sprite);
+            }
           }
           continue;
         }
@@ -730,33 +765,51 @@ export function FloorMap3DViewer({
       return new THREE.Vector3(worldX, worldY, worldZ);
     };
 
-    // Render continuous 3D Route Tube + START & DEST pins
-    const routePoints3D: THREE.Vector3[] = [];
+    // Render crisp piecewise-straight 3D Route Segments (no spline cutting through walls or railings)
     if (route && route.nodeIds.length >= 2) {
-      for (const id of route.nodeIds) {
-        const n = nodesById.get(id);
-        if (!n) continue;
-        const pt = nodeTo3D(n);
-        if (pt) routePoints3D.push(pt);
-      }
+      const corridorTubeMat = new THREE.MeshStandardMaterial({
+        color: 0xf43f5e,
+        emissive: 0xe11d48,
+        emissiveIntensity: 0.72,
+        roughness: 0.28,
+      });
+      const transitionTubeMat = new THREE.MeshStandardMaterial({
+        color: 0xfbbf24,
+        emissive: 0xd97706,
+        emissiveIntensity: 0.65,
+        roughness: 0.3,
+      });
+      const jointGeom = new THREE.SphereGeometry(5.2, 10, 10);
+      const upVec = new THREE.Vector3(0, 1, 0);
 
-      if (routePoints3D.length >= 2) {
-        const curve = new THREE.CatmullRomCurve3(routePoints3D, false, "catmullrom", 0.08);
-        const tubeGeom = new THREE.TubeGeometry(
-          curve,
-          Math.max(24, routePoints3D.length * 8),
-          5.5,
-          8,
-          false,
+      for (let i = 0; i < route.nodeIds.length - 1; i += 1) {
+        const nA = nodesById.get(route.nodeIds[i]!);
+        const nB = nodesById.get(route.nodeIds[i + 1]!);
+        if (!nA || !nB) continue;
+        const pA = nodeTo3D(nA);
+        const pB = nodeTo3D(nB);
+        if (!pA || !pB) continue;
+
+        const dir = new THREE.Vector3().subVectors(pB, pA);
+        const len = dir.length();
+        if (len < 0.5) continue;
+
+        const isVerticalTransition = nA.floor_id !== nB.floor_id;
+        const mat = isVerticalTransition ? transitionTubeMat : corridorTubeMat;
+        const radius = isVerticalTransition ? 4.2 : 5.0;
+
+        const segMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius, radius, len, 8),
+          mat,
         );
-        const tubeMat = new THREE.MeshStandardMaterial({
-          color: 0xf43f5e,
-          emissive: 0xe11d48,
-          emissiveIntensity: 0.7,
-          roughness: 0.3,
-        });
-        const tubeMesh = new THREE.Mesh(tubeGeom, tubeMat);
-        content.add(tubeMesh);
+        segMesh.position.addVectors(pA, pB).multiplyScalar(0.5);
+        segMesh.quaternion.setFromUnitVectors(upVec, dir.clone().normalize());
+        content.add(segMesh);
+
+        // Smooth corner joint sphere so 90-degree turns join cleanly
+        const joint = new THREE.Mesh(jointGeom, corridorTubeMat);
+        joint.position.copy(pA);
+        content.add(joint);
       }
     }
 

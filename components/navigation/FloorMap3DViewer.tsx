@@ -861,11 +861,13 @@ export function FloorMap3DViewer({
       }
     }
 
-    // Center the entire campus model at (0, y, 0)
+    // Update world matrices so Box3 is measured in scaled world meters, then center at (0, y, 0)
+    root.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(content);
     const center = box.getCenter(new THREE.Vector3());
     content.position.x -= center.x / SCALE;
     content.position.z -= center.z / SCALE;
+    grid.position.y = box.min.y - 1.5;
 
     // Set camera position based on activeStep or cameraMode
     if (focusTargetWorld) {
@@ -878,11 +880,11 @@ export function FloorMap3DViewer({
         targetScaled.clone().add(new THREE.Vector3(18, 22, 22)),
       );
     } else if (cameraMode === "top") {
-      controls.target.set(0, 6, 0);
-      camera.position.set(0, 96, 0.01);
+      controls.target.set(0, center.y, 0);
+      camera.position.set(0, center.y + 88, 0.01);
     } else {
-      controls.target.set(0, exploded ? 8 : 4, 0);
-      camera.position.set(42, exploded ? 64 : 48, 62);
+      controls.target.set(0, center.y, 0);
+      camera.position.set(42, center.y + (exploded ? 50 : 38), 60);
     }
     controls.update();
 

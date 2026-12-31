@@ -1,12 +1,10 @@
 # IndoorNavi handoff
 
-Updated: 2026-12-22
+Updated: 2026-12-31
 
 ## Current state
 
-IndoorNavi is a Next.js App Router application using TypeScript, Tailwind CSS, and Supabase, deployed on Vercel (with Git integration and Production/Preview environment variables configured). The current increment on `main` covers authentication (`1.0`), public bilingual room search and room details with seeded Semester I timetables (`2.0`), and room booking availability, reservations, cancellation, and history (`4.0`).
-
-Both Sprint 1 and Sprint 3 `4.0` (`sprint-3-bookings`) have been smoke-tested against live Supabase and Vercel deployments and merged cleanly into `main`. Completed feature branches have been cleaned up.
+IndoorNavi is a Next.js App Router application using TypeScript, Tailwind CSS, and Supabase, deployed on Vercel (with Git integration and Production/Preview environment variables configured). All five core FDD modules are now implemented: authentication (`1.0`), public bilingual room search and details with seeded Semester I timetables (`2.0`), interactive 2D SVG floor-plan maps, multi-floor/cross-block routing, guided step-by-step navigation, and QR checkpoints (`3.0`), room booking availability, reservations, cancellation, and history (`4.0`), and the complete Admin suite (`5.1` rooms, `5.2` floor maps/graph/QR anchors, `5.3` bookings/blocks, `5.4` utilization).
 
 ## Implemented
 
@@ -16,15 +14,15 @@ Both Sprint 1 and Sprint 3 `4.0` (`sprint-3-bookings`) have been smoke-tested ag
 - **Directory and room details:** Seed data covers 45 confirmed rooms across six floors. Room detail pages show directory facts and a weekly timetable. The timetable display handles multi-hour and overlapping entries, and adds weekend columns when records exist.
 - **Timetable source:** Semester I 2026/2027 data is based on the supplied room timetable PDF and is seeded for matching confirmed rooms. The migration and repeatable seed are in `supabase/migrations/` and `supabase/seed.sql`.
 - **Bookings (4.0):** Public read-only availability by date on `/rooms/[code]` and `GET /api/bookings/availability` (uses `booking_availability` view without exposing user identity), authenticated `/bookings` workbench (`createBooking`), `/bookings/history` (`cancelBooking`), and Supabase Realtime subscription. Migration `supabase/migrations/202612210001_bookings_rules_and_rls.sql` marks all rooms bookable by default, tightens `bookings` RLS + triggers to enforce cancellation-only updates for non-admins, enforces `08:00`–`22:00` operating hours and 1-day lead time (`Asia/Kuala_Lumpur`) with no slot length limit, and adds `public.bookings` to `supabase_realtime`.
-- **Database foundation:** Migrations define profiles, rooms, floors, map/navigation tables, bookings (including overlap exclusion constraint and cancellation-only triggers), timetables, and related RLS/schema rules.
+- **Maps and navigation (3.0):** Six semantic 2D SVG floor plans in `public/maps/` (`Blok A` and `Blok B` across `Aras Bawah`, `Aras Dua`, `Aras Tiga`), seeded walkable navigation graph (`142` nodes, `157` bidirectional edges in meters across corridors, 6 stair shafts, Lift B, Upper Bridge `LINK-A-TO-B` ↔ `LINK-B-TO-A`, and ground inter-block walkway), `7` physical QR checkpoints, and all `45` confirmed rooms bound (`svg_element_id` + `graph_node_id`) via `supabase/migrations/202612310001_seed_navigation_graph.sql` and `supabase/seed.sql`. `/navigate` features a zoom/pan interactive 2D SVG viewer (`react-zoom-pan-pinch`), clickable rooms, animated route overlays, step-by-step click-to-focus beacon guidance, ranked fastest faculty entrances, step-free routing (`accessibleOnly`), QR deep links + camera scanner (`html5-qrcode`), and shareable route links.
+- **Admin suite (5.0):** `/admin` overview, `/admin/rooms` (`5.1`), `/admin/floors` (`5.2` visual SVG/graph inspector, node landmark editor, room SVG/node binding editor, and QR checkpoint CRUD with deep-link copy), `/admin/bookings` (`5.3`), and `/admin/utilization` (`5.4`).
+- **Database foundation:** Migrations define profiles, rooms, floors, map/navigation tables with FK indexes, seeded FCSIT navigation graph, bookings (including overlap exclusion constraint and cancellation-only triggers), timetables, and related RLS/schema rules.
 
 ## Not implemented yet
 
-- **Maps and navigation (3.0):** Deferred awaiting floor-plan data. No supplied floor-plan SVG assets, populated navigation graph, interactive map, routing/directions UI, QR deep-link flow, QR scanner, or post-booking "Navigate to room" action yet. The paths in seed data are planned filenames, not proof that the floor plans exist.
-- **Admin tools (5.0):** `/admin` has a protected entry point, but room CRUD (`5.1`), floor/graph/QR management (`5.2`, deferred with floor plans), booking override and room blocking (`5.3`), and utilization reports (`5.4`) are not implemented yet.
-- **Live availability:** A timetable is not live occupancy. Do not infer availability from an empty timetable or present timetable data as current room status.
-- **Room facts:** Capacity and facilities are not supplied for the directory and should remain unavailable unless verified from a trusted source.
-- **Automated timetable refresh:** There is no live university timetable API or import workflow. The current schedule is a fixed semester seed.
+- **Live occupancy sensors:** A timetable is not live occupancy. Do not infer availability from an empty timetable or present timetable data as current room status.
+- **Room facts:** Capacity and facilities remain unpopulated unless verified from a trusted faculty source (admins can update them in `/admin/rooms`).
+- **Automated timetable refresh:** There is no live university timetable API or import workflow. The current schedule is a fixed Semester I 2026/2027 seed.
 
 ## Known issues and follow-ups
 

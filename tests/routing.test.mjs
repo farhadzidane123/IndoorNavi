@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import {
   BRIDGE_PENALTY_SECONDS,
@@ -7,6 +9,7 @@ import {
   WALKING_SPEED_MPS,
   computeRoute,
   formatWalkingTime,
+  rankFacultyEntrances,
 } from "../lib/routing/engine.ts";
 import { buildNavigateHref, parseQrStartCode } from "../lib/routing/qr.ts";
 
@@ -379,4 +382,115 @@ test("builds clean /navigate hrefs", () => {
     buildNavigateHref({ start: "QR_BLOK_A_L0", dest: "BS3" }),
     "/navigate?start=QR_BLOK_A_L0&dest=BS3",
   );
+});
+
+test("full FCSIT 6-floor graph reaches all 45 confirmed rooms and verifies SVGs", () => {
+  const fixturePath = path.resolve(
+    process.cwd(),
+    "tests",
+    "fixtures",
+    "fsktm-graph.json",
+  );
+  const fixture = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+
+  assert.equal(fixture.floors.length, 6);
+  assert.equal(fixture.roomBindings.length, 45);
+  assert.ok(fixture.checkpoints.length >= 6);
+
+  // Verify every floor SVG file exists and contains all room polygon IDs for that floor
+  const svgContents = new Map();
+  for (const floor of fixture.floors) {
+    const absSvg = path.resolve(
+      process.cwd(),
+      "public",
+      floor.svg_path.replace(/^\//, ""),
+    );
+    assert.ok(fs.existsSync(absSvg), `Missing floor SVG: ${absSvg}`);
+    svgContents.set(floor.id, fs.readFileSync(absSvg, "utf8"));
+  }
+
+  const nodesById = new Map(fixture.nodes.map((n) => [n.id, n]));
+  const rooms = fixture.roomBindings.map((rb) => ({
+    code: rb.code,
+    name: rb.code,
+    name_ms: rb.code,
+    graph_node_id: rb.graph_node_id,
+  }));
+
+  const graphData = {
+    floors: fixture.floors,
+    nodes: fixture.nodes,
+    edges: fixture.edges,
+    rooms,
+  };
+
+  const kk8Checkpoint = fixture.checkpoints.find(
+    (cp) => cp.code === "QR_BLOK_B_KK8",
+  );
+  assert.ok(kk8Checkpoint, "Expected QR_BLOK_B_KK8 checkpoint");
+
+  for (const binding of fixture.roomBindings) {
+    const node = nodesById.get(binding.graph_node_id);
+    assert.ok(node, `Missing graph node for ${binding.code}`);
+    const floorSvg = svgContents.get(node.floor_id);
+    assert.ok(
+      floorSvg && floorSvg.includes(`id="${binding.svg_element_id}"`),
+      `SVG for ${binding.code} missing id="${binding.svg_element_id}"`,
+    );
+
+    const routeRes = computeRoute(
+      graphData,
+      kk8Checkpoint.node_id,
+      binding.graph_node_id,
+    );
+    assert.equal(
+      routeRes.ok,
+      true,
+      `Expected route from KK8 entrance to ${binding.code}`,
+    );
+    if (routeRes.ok) {
+      for (const step of routeRes.route.steps) {
+        assert.ok(step.floorId, "Step missing floorId");
+        assert.ok(Number.isFinite(step.x) && Number.isFinite(step.y));
+      }
+    }
+  }
+
+  // Step-free route from KK8 Bus Stop (Blok B L0) to MM1 (Blok A L2) uses Lift B + Upper Bridge
+  const mm1 = fixture.roomBindings.find((r) => r.code === "MM1");
+  assert.ok(mm1);
+  const stepFreeMm1 = computeRoute(
+    graphData,
+    kk8Checkpoint.node_id,
+    mm1.graph_node_id,
+    { accessibleOnly: true },
+  );
+  assert.equal(stepFreeMm1.ok, true);
+  if (stepFreeMm1.ok) {
+    assert.equal(stepFreeMm1.route.usesStairs, false);
+    assert.equal(stepFreeMm1.route.usesLift, true);
+    assert.equal(stepFreeMm1.route.crossesBridge, true);
+  }
+
+  // Blok A Aras Tiga (BK2) has no lift access so step-free mode returns no_path
+  const bk2 = fixture.roomBindings.find((r) => r.code === "BK2");
+  assert.ok(bk2);
+  const stepFreeBk2 = computeRoute(
+    graphData,
+    kk8Checkpoint.node_id,
+    bk2.graph_node_id,
+    { accessibleOnly: true },
+  );
+  assert.equal(stepFreeBk2.ok, false);
+
+  // Ranked faculty entrances return fastest entrance first
+  const stroustrup1 = fixture.roomBindings.find(
+    (r) => r.code === "STROUSTRUP-1",
+  );
+  assert.ok(stroustrup1);
+  const ranked = rankFacultyEntrances(graphData, stroustrup1.graph_node_id);
+  assert.ok(ranked.length >= 5);
+  for (let i = 1; i < ranked.length; i += 1) {
+    assert.ok(ranked[i - 1].estimatedSeconds <= ranked[i].estimatedSeconds);
+  }
 });

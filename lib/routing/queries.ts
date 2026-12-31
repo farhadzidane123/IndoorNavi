@@ -41,7 +41,7 @@ export async function getNavigationData(): Promise<{
       supabase
         .from("rooms")
         .select(
-          "id,code,name,name_ms,name_en,block,floor_id,room_type,graph_node_id,svg_element_id,floor:floors(id,block,level,name)",
+          "id,code,name,name_ms,name_en,block,floor_id,room_type,is_bookable,is_blocked,block_reason,graph_node_id,svg_element_id,floor:floors(id,block,level,name)",
         )
         .order("block")
         .order("code"),
@@ -108,6 +108,9 @@ export async function getNavigationData(): Promise<{
       block: row.block,
       floor_id: row.floor_id,
       room_type: row.room_type,
+      is_bookable: Boolean(row.is_bookable),
+      is_blocked: Boolean(row.is_blocked),
+      block_reason: row.block_reason ?? null,
       graph_node_id: row.graph_node_id,
       svg_element_id: row.svg_element_id,
       floor: joinedFloor ?? null,

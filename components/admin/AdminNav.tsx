@@ -7,6 +7,7 @@ import { LinkPendingIndicator } from "@/components/shell/LinkPendingIndicator";
 const adminNavItems = [
   { href: "/admin", label: "Overview", exact: true },
   { href: "/admin/rooms", label: "5.1 Rooms", exact: false },
+  { href: "/admin/floors", label: "5.2 Floors & QR", exact: false },
   { href: "/admin/bookings", label: "5.3 Bookings & Blocks", exact: false },
   { href: "/admin/utilization", label: "5.4 Utilization", exact: false },
 ];

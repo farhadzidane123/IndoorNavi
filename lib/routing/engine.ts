@@ -59,6 +59,9 @@ export type NavigationRoom = {
   block: string;
   floor_id: string;
   room_type: string;
+  is_bookable?: boolean;
+  is_blocked?: boolean;
+  block_reason?: string | null;
   graph_node_id: string | null;
   svg_element_id: string | null;
   floor: {
@@ -101,6 +104,13 @@ export type DirectionStep = {
   id: string;
   kind: DirectionStepKind;
   instruction: string;
+  shortLabel?: string;
+  floorId: string;
+  x: number;
+  y: number;
+  toFloorId?: string;
+  toBlock?: string;
+  toFloorName?: string;
   block: string;
   floorName: string;
   distanceMeters: number;
@@ -114,6 +124,7 @@ export type ComputedRoute = {
   totalDistanceMeters: number;
   estimatedSeconds: number;
   estimatedLabel: string;
+  floorChanges: number;
   floorsTraversed: Array<{
     floorId: string;
     block: string;
@@ -121,6 +132,19 @@ export type ComputedRoute = {
     name: string;
   }>;
   usesStairs: boolean;
+  usesLift: boolean;
+  crossesBridge: boolean;
+};
+
+export type RankedEntranceOption = {
+  nodeId: string;
+  label: string;
+  block: string;
+  floorName: string;
+  estimatedSeconds: number;
+  estimatedLabel: string;
+  totalDistanceMeters: number;
+  floorChanges: number;
   usesLift: boolean;
   crossesBridge: boolean;
 };
@@ -330,6 +354,10 @@ export function computeRoute(
             id: "step-0",
             kind: "arrive",
             instruction: `You are already at ${label}.`,
+            shortLabel: `At ${label}`,
+            floorId: startNode.floor_id,
+            x: Number(startNode.x),
+            y: Number(startNode.y),
             block,
             floorName,
             distanceMeters: 0,
@@ -339,6 +367,7 @@ export function computeRoute(
         totalDistanceMeters: 0,
         estimatedSeconds: 0,
         estimatedLabel: "0 min",
+        floorChanges: 0,
         floorsTraversed: [
           {
             floorId: startNode.floor_id,
@@ -369,8 +398,8 @@ export function computeRoute(
       const fromData = fromNode.data;
       const toData = toNode.data;
       if (
-        (fromData.node_type === "stairs" && fromData.id !== startNodeId) ||
-        (toData.node_type === "stairs" && toData.id !== destinationNodeId)
+        fromData.floor_id !== toData.floor_id &&
+        (fromData.node_type === "stairs" || toData.node_type === "stairs")
       ) {
         return true;
       }
@@ -398,18 +427,23 @@ export function computeRoute(
       }
       const dx = Number(fromNode.data.x) - Number(toNode.data.x);
       const dy = Number(fromNode.data.y) - Number(toNode.data.y);
-      return Math.hypot(dx, dy) * 0.1;
+      return Math.hypot(dx, dy) * 0.04;
     },
   });
 
   // ngraph.path returns nodes from destination back to start
   const rawPath = pathFinder.find(startNodeId, destinationNodeId);
-  if (rawPath.length === 0) {
+  const reachedStart =
+    rawPath.length >= 2 &&
+    rawPath[0]?.data.id === destinationNodeId &&
+    rawPath[rawPath.length - 1]?.data.id === startNodeId;
+
+  if (!reachedStart) {
     return {
       ok: false,
       reason: "no_path",
       message: options.accessibleOnly
-        ? "No step-free route was found between these points. Try disabling the accessible-only filter."
+        ? "No step-free route was found between these points (Blok A upper floors only have stair access). Try disabling the step-free filter."
         : "No walkable route was found between the selected points.",
     };
   }
@@ -468,6 +502,7 @@ export function computeRoute(
   const steps: DirectionStep[] = [];
   let totalDistanceMeters = 0;
   let totalPenaltySeconds = 0;
+  let floorChanges = 0;
   let usesStairs = false;
   let usesLift = false;
   let crossesBridge = false;
@@ -478,6 +513,10 @@ export function computeRoute(
     id: "step-start",
     kind: "start",
     instruction: `Start at ${startLabel} (${startFloor?.block ?? "FCSIT"}, ${formatFloorLabel(startFloor)}).`,
+    shortLabel: `Start · ${startLabel}`,
+    floorId: startNode.floor_id,
+    x: Number(startNode.x),
+    y: Number(startNode.y),
     block: startFloor?.block ?? "FCSIT",
     floorName: formatFloorLabel(startFloor),
     distanceMeters: 0,
@@ -507,6 +546,10 @@ export function computeRoute(
       id: `step-walk-${stepIndex}`,
       kind: "walk",
       instruction: `Walk toward ${targetLabel}${landmarkClause}${distanceClause}.`,
+      shortLabel: `Walk to ${targetLabel}${roundedDist > 0 ? ` (${roundedDist} m)` : ""}`,
+      floorId: targetNode.floor_id,
+      x: Number(targetNode.x),
+      y: Number(targetNode.y),
       block: floor?.block ?? "FCSIT",
       floorName: formatFloorLabel(floor),
       distanceMeters: roundedDist,
@@ -531,6 +574,8 @@ export function computeRoute(
 
       const fromFloor = floorsById.get(current.floor_id);
       const toFloor = floorsById.get(next.floor_id);
+      const fromBlock = fromFloor?.block ?? "FCSIT";
+      const fromFloorName = formatFloorLabel(fromFloor);
       const toBlock = toFloor?.block ?? "FCSIT";
       const toFloorName = formatFloorLabel(toFloor);
       const transitionLandmark =
@@ -542,7 +587,14 @@ export function computeRoute(
         steps.push({
           id: `step-bridge-${i}`,
           kind: "bridge",
-          instruction: `Cross ${bridgeLabel} from ${fromFloor?.block ?? "current block"} (${formatFloorLabel(fromFloor)}) to ${toBlock} (${toFloorName}).`,
+          instruction: `Cross ${bridgeLabel} from ${fromBlock} (${fromFloorName}) to ${toBlock} (${toFloorName}).`,
+          shortLabel: `Cross bridge → ${toBlock} · ${toFloorName}`,
+          floorId: current.floor_id,
+          x: Number(current.x),
+          y: Number(current.y),
+          toFloorId: next.floor_id,
+          toBlock,
+          toFloorName,
           block: toBlock,
           floorName: toFloorName,
           distanceMeters: Math.round(edgeDistance),
@@ -550,6 +602,7 @@ export function computeRoute(
         });
       } else if (transition.kind === "lift") {
         usesLift = true;
+        floorChanges += 1;
         const liftLabel = transitionLandmark || "the lift";
         const directionWord =
           (toFloor?.level ?? 0) > (fromFloor?.level ?? 0) ? "up" : "down";
@@ -557,6 +610,13 @@ export function computeRoute(
           id: `step-lift-${i}`,
           kind: "lift",
           instruction: `Take ${liftLabel} ${directionWord} to ${toFloorName} (${toBlock}).`,
+          shortLabel: `Lift ${directionWord} → ${toFloorName}`,
+          floorId: current.floor_id,
+          x: Number(current.x),
+          y: Number(current.y),
+          toFloorId: next.floor_id,
+          toBlock,
+          toFloorName,
           block: toBlock,
           floorName: toFloorName,
           distanceMeters: Math.round(edgeDistance),
@@ -564,6 +624,7 @@ export function computeRoute(
         });
       } else if (transition.kind === "stairs") {
         usesStairs = true;
+        floorChanges += 1;
         const stairsLabel = transitionLandmark || "the stairs";
         const directionWord =
           (toFloor?.level ?? 0) > (fromFloor?.level ?? 0) ? "up" : "down";
@@ -571,6 +632,13 @@ export function computeRoute(
           id: `step-stairs-${i}`,
           kind: "stairs",
           instruction: `Take ${stairsLabel} ${directionWord} to ${toFloorName} (${toBlock}).`,
+          shortLabel: `Stairs ${directionWord} → ${toFloorName}`,
+          floorId: current.floor_id,
+          x: Number(current.x),
+          y: Number(current.y),
+          toFloorId: next.floor_id,
+          toBlock,
+          toFloorName,
           block: toBlock,
           floorName: toFloorName,
           distanceMeters: Math.round(edgeDistance),
@@ -597,6 +665,10 @@ export function computeRoute(
     id: "step-arrive",
     kind: "arrive",
     instruction: `Arrive at ${destLabel} (${destFloor?.block ?? "FCSIT"}, ${formatFloorLabel(destFloor)}).`,
+    shortLabel: `Arrive · ${destLabel}`,
+    floorId: destinationNode.floor_id,
+    x: Number(destinationNode.x),
+    y: Number(destinationNode.y),
     block: destFloor?.block ?? "FCSIT",
     floorName: formatFloorLabel(destFloor),
     distanceMeters: 0,
@@ -617,10 +689,57 @@ export function computeRoute(
       totalDistanceMeters: roundedTotalDistance,
       estimatedSeconds,
       estimatedLabel: formatWalkingTime(estimatedSeconds),
+      floorChanges,
       floorsTraversed,
       usesStairs,
       usesLift,
       crossesBridge,
     },
   };
+}
+
+export function rankFacultyEntrances(
+  data: NavigationGraphData,
+  destinationNodeId: string,
+  options: RoutingOptions = {},
+): RankedEntranceOption[] {
+  const floorsById = new Map(data.floors.map((floor) => [floor.id, floor]));
+  const entranceNodes = data.nodes.filter((node) => {
+    if (node.node_type === "entrance") {
+      return true;
+    }
+    if (node.node_type === "block_connector") {
+      const floor = floorsById.get(node.floor_id);
+      return (floor?.level ?? 0) === 0;
+    }
+    return false;
+  });
+
+  const ranked: RankedEntranceOption[] = [];
+
+  for (const entrance of entranceNodes) {
+    const result = computeRoute(data, entrance.id, destinationNodeId, options);
+    if (!result.ok) {
+      continue;
+    }
+    const floor = floorsById.get(entrance.floor_id);
+    ranked.push({
+      nodeId: entrance.id,
+      label: entrance.landmark_label?.trim() || "Faculty Entrance",
+      block: floor?.block ?? "FCSIT",
+      floorName: formatFloorLabel(floor),
+      estimatedSeconds: result.route.estimatedSeconds,
+      estimatedLabel: result.route.estimatedLabel,
+      totalDistanceMeters: result.route.totalDistanceMeters,
+      floorChanges: result.route.floorChanges,
+      usesLift: result.route.usesLift,
+      crossesBridge: result.route.crossesBridge,
+    });
+  }
+
+  return ranked.sort(
+    (a, b) =>
+      a.estimatedSeconds - b.estimatedSeconds ||
+      a.totalDistanceMeters - b.totalDistanceMeters,
+  );
 }

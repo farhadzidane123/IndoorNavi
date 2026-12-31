@@ -48,7 +48,15 @@
       <text x="328" y="168.5" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">MM3</text>
     </g>
     <g data-landmark="NW Stairs" data-category="circulation" class="fin-landmark-shape">
-      <polygon points="359,44 414,44 414,99 359,99" fill="#1f2437" fill-opacity="0.62" stroke="#64748b" stroke-width="1.25" stroke-linejoin="round"/>
+      <polygon points="359,44 414,44 414,99 359,99" fill="#78350f" fill-opacity="0.92" stroke="#fbbf24" stroke-width="2.8" stroke-linejoin="round"/>
+      <g stroke="#fde68a" stroke-opacity="0.72" stroke-width="1.4" pointer-events="none">
+        <line x1="370" y1="48" x2="370" y2="95"/>
+        <line x1="381" y1="48" x2="381" y2="95"/>
+        <line x1="392" y1="48" x2="392" y2="95"/>
+        <line x1="403" y1="48" x2="403" y2="95"/>
+        <line x1="362" y1="48" x2="411" y2="48" stroke="#ffffff" stroke-width="2.2"/>
+        <line x1="362" y1="95" x2="411" y2="95" stroke="#ffffff" stroke-width="2.2"/>
+      </g>
       <path d="M 377.5 69.5 h 5 v -4 h 5 v -4 h 5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="386.5" y="80.5" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">NW Stairs</text>
     </g>
@@ -88,6 +96,20 @@
     </g>
     <g data-landmark="Ground Link to Blok A" data-category="bridge" class="fin-landmark-shape">
       <polygon points="824,206 944,206 944,249 824,249" fill="#3b1d6e" fill-opacity="0.45" stroke="#c084fc" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="5 4"/>
+      <g class="fin-railing" pointer-events="none">
+        <line x1="828" y1="210" x2="940" y2="210" stroke="#e9d5ff" stroke-width="2.4"/>
+        <line x1="828" y1="245" x2="940" y2="245" stroke="#e9d5ff" stroke-width="2.4"/>
+        <circle cx="832.0" cy="210" r="2.4" fill="#ffffff"/>
+        <circle cx="832.0" cy="245" r="2.4" fill="#ffffff"/>
+        <circle cx="856.0" cy="210" r="2.4" fill="#ffffff"/>
+        <circle cx="856.0" cy="245" r="2.4" fill="#ffffff"/>
+        <circle cx="880.0" cy="210" r="2.4" fill="#ffffff"/>
+        <circle cx="880.0" cy="245" r="2.4" fill="#ffffff"/>
+        <circle cx="904.0" cy="210" r="2.4" fill="#ffffff"/>
+        <circle cx="904.0" cy="245" r="2.4" fill="#ffffff"/>
+        <circle cx="928.0" cy="210" r="2.4" fill="#ffffff"/>
+        <circle cx="928.0" cy="245" r="2.4" fill="#ffffff"/>
+      </g>
       <text x="884" y="231" text-anchor="middle" fill="#f3e8ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">Ground Link to Blok A</text>
     </g>
     <g data-landmark="Lecturer Rooms" data-category="office" class="fin-landmark-shape">
@@ -118,7 +140,15 @@
       <text x="386.5" y="495" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">Exit</text>
     </g>
     <g data-landmark="Central Stairs" data-category="circulation" class="fin-landmark-shape">
-      <polygon points="484,384 554,384 554,459 484,459" fill="#1f2437" fill-opacity="0.62" stroke="#64748b" stroke-width="1.25" stroke-linejoin="round"/>
+      <polygon points="484,384 554,384 554,459 484,459" fill="#78350f" fill-opacity="0.92" stroke="#fbbf24" stroke-width="2.8" stroke-linejoin="round"/>
+      <g stroke="#fde68a" stroke-opacity="0.72" stroke-width="1.4" pointer-events="none">
+        <line x1="488" y1="399" x2="550" y2="399"/>
+        <line x1="488" y1="414" x2="550" y2="414"/>
+        <line x1="488" y1="429" x2="550" y2="429"/>
+        <line x1="488" y1="444" x2="550" y2="444"/>
+        <line x1="488" y1="387" x2="488" y2="456" stroke="#ffffff" stroke-width="2.2"/>
+        <line x1="550" y1="387" x2="550" y2="456" stroke="#ffffff" stroke-width="2.2"/>
+      </g>
       <path d="M 510 419.5 h 5 v -4 h 5 v -4 h 5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="519" y="430.5" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">Central Stairs</text>
     </g>

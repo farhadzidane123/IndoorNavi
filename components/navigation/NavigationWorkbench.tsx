@@ -1,10 +1,26 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { DirectionsList } from "@/components/navigation/DirectionsList";
 import { FloorMapViewer } from "@/components/navigation/FloorMapViewer";
 import { QrScannerModal } from "@/components/navigation/QrScannerModal";
+
+const FloorMap3DViewer = dynamic(
+  () =>
+    import("@/components/navigation/FloorMap3DViewer").then(
+      (mod) => mod.FloorMap3DViewer,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[500px] items-center justify-center rounded-2xl border border-white/15 bg-[#0c0a14] text-sm text-slate-300">
+        Loading 3D campus map...
+      </div>
+    ),
+  },
+);
 import {
   computeRoute,
   rankFacultyEntrances,
@@ -217,6 +233,7 @@ export function NavigationWorkbench({
     null,
   );
   const [activeStepIndex, setActiveStepIndex] = useState<number | null>(null);
+  const [mapMode, setMapMode] = useState<"2d" | "3d">("2d");
 
   const hasGraphData = data.nodes.length > 0 && data.edges.length > 0;
 
@@ -722,55 +739,118 @@ export function NavigationWorkbench({
         </section>
       ) : null}
 
-      {/* Main Split: Interactive 2D Floor Map (7 cols) + Guided Directions (5 cols) */}
+      {/* Main Split: Interactive 2D/3D Floor Map (7 cols) + Guided Directions (5 cols) */}
       <div className="grid gap-6 lg:grid-cols-12">
         <section className="rounded-3xl border border-white/12 bg-[#171422]/90 p-5 shadow-xl sm:p-6 lg:col-span-7">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-semibold text-white">
-                Interactive 2D Floor Map
+                {mapMode === "3d"
+                  ? "Interactive 3D Campus Map"
+                  : "Interactive 2D Floor Map"}
               </h2>
               <p className="text-xs text-slate-400">
-                Pinch or scroll to zoom, drag to pan, and tap any room polygon
-                to inspect or navigate.
+                {mapMode === "3d"
+                  ? "Orbit, zoom, and inspect all 6 floors, 3D stairs, railings, bridges, and continuous multi-floor routes."
+                  : "Pinch or scroll to zoom, drag to pan, and tap any room polygon to inspect or navigate."}
               </p>
+            </div>
+
+            <div
+              aria-label="Map view mode"
+              className="inline-flex rounded-xl border border-white/15 bg-[#100d19] p-1 text-xs font-semibold"
+              role="group"
+            >
+              <button
+                aria-pressed={mapMode === "2d"}
+                className={
+                  mapMode === "2d"
+                    ? "fin-btn-primary rounded-lg px-3.5 py-1.5 text-white"
+                    : "rounded-lg px-3.5 py-1.5 text-slate-300 hover:text-white"
+                }
+                onClick={() => setMapMode("2d")}
+                type="button"
+              >
+                2D Map
+              </button>
+              <button
+                aria-pressed={mapMode === "3d"}
+                className={
+                  mapMode === "3d"
+                    ? "fin-btn-primary rounded-lg px-3.5 py-1.5 text-white"
+                    : "rounded-lg px-3.5 py-1.5 text-slate-300 hover:text-white"
+                }
+                onClick={() => setMapMode("3d")}
+                type="button"
+              >
+                3D Map
+              </button>
             </div>
           </div>
 
-          <FloorMapViewer
-            activeFloorId={activeFloorId}
-            activeStep={activeStep}
-            activeStepIndex={activeStepIndex}
-            checkpoints={data.checkpoints}
-            destRoomCode={selectedDestRoom?.code ?? null}
-            floors={data.floors}
-            nodes={data.nodes}
-            onSelectFloor={(floorId) => {
-              setActiveFloorId(floorId);
-              if (activeStep && activeStep.floorId !== floorId) {
-                setActiveStepIndex(null);
+          {mapMode === "3d" ? (
+            <FloorMap3DViewer
+              activeStep={activeStep}
+              activeStepIndex={activeStepIndex}
+              destRoomCode={selectedDestRoom?.code ?? null}
+              floors={data.floors}
+              nodes={data.nodes}
+              onSelectRoom={(room) =>
+                setSelectedMapRoomCode(room?.code ?? null)
               }
-            }}
-            onSelectRoom={(room) =>
-              setSelectedMapRoomCode(room?.code ?? null)
-            }
-            onSetDestRoom={(code) => {
-              setDestCode(code);
-              setActiveStepIndex(null);
-              setSelectedMapRoomCode(null);
-            }}
-            onSetStartRoom={(code) => {
-              setStartValue(code);
-              setActiveStepIndex(null);
-              setSelectedMapRoomCode(null);
-              setQrNotice(null);
-            }}
-            rooms={data.rooms}
-            route={activeRoute}
-            selectedRoomCode={selectedMapRoomCode}
-            startNodeId={matchedStart?.nodeId ?? null}
-            startRoomCode={matchedStart?.roomCode ?? null}
-          />
+              onSetDestRoom={(code) => {
+                setDestCode(code);
+                setActiveStepIndex(null);
+                setSelectedMapRoomCode(null);
+              }}
+              onSetStartRoom={(code) => {
+                setStartValue(code);
+                setActiveStepIndex(null);
+                setSelectedMapRoomCode(null);
+                setQrNotice(null);
+              }}
+              rooms={data.rooms}
+              route={activeRoute}
+              selectedRoomCode={selectedMapRoomCode}
+              startNodeId={matchedStart?.nodeId ?? null}
+              startRoomCode={matchedStart?.roomCode ?? null}
+            />
+          ) : (
+            <FloorMapViewer
+              activeFloorId={activeFloorId}
+              activeStep={activeStep}
+              activeStepIndex={activeStepIndex}
+              checkpoints={data.checkpoints}
+              destRoomCode={selectedDestRoom?.code ?? null}
+              floors={data.floors}
+              nodes={data.nodes}
+              onSelectFloor={(floorId) => {
+                setActiveFloorId(floorId);
+                if (activeStep && activeStep.floorId !== floorId) {
+                  setActiveStepIndex(null);
+                }
+              }}
+              onSelectRoom={(room) =>
+                setSelectedMapRoomCode(room?.code ?? null)
+              }
+              onSetDestRoom={(code) => {
+                setDestCode(code);
+                setActiveStepIndex(null);
+                setSelectedMapRoomCode(null);
+              }}
+              onSetStartRoom={(code) => {
+                setStartValue(code);
+                setActiveStepIndex(null);
+                setSelectedMapRoomCode(null);
+                setQrNotice(null);
+              }}
+              rooms={data.rooms}
+              route={activeRoute}
+              selectedRoomCode={selectedMapRoomCode}
+              startNodeId={matchedStart?.nodeId ?? null}
+              startRoomCode={matchedStart?.roomCode ?? null}
+            />
+          )}
         </section>
 
         <section className="rounded-3xl border border-white/12 bg-[#171422]/90 p-5 shadow-xl sm:p-6 lg:col-span-5">

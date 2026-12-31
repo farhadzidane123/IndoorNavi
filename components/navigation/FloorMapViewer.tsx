@@ -886,8 +886,12 @@ export function FloorMapViewer({
           Lounge / Common
         </span>
         <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-sm border border-amber-400 bg-[#78350f]" />
+          Stairs &amp; Handrails
+        </span>
+        <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm border border-purple-400 bg-[#3b1d6e]" />
-          Bridge
+          Bridge &amp; Railings
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-teal-400" />

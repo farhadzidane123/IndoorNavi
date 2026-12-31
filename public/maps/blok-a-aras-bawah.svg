@@ -52,6 +52,28 @@
     </g>
     <g data-landmark="Ground Link to Blok B" data-category="bridge" class="fin-landmark-shape">
       <polygon points="44,336 264,336 264,381 44,381" fill="#3b1d6e" fill-opacity="0.45" stroke="#c084fc" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="5 4"/>
+      <g class="fin-railing" pointer-events="none">
+        <line x1="48" y1="340" x2="260" y2="340" stroke="#e9d5ff" stroke-width="2.4"/>
+        <line x1="48" y1="377" x2="260" y2="377" stroke="#e9d5ff" stroke-width="2.4"/>
+        <circle cx="52.0" cy="340" r="2.4" fill="#ffffff"/>
+        <circle cx="52.0" cy="377" r="2.4" fill="#ffffff"/>
+        <circle cx="76.0" cy="340" r="2.4" fill="#ffffff"/>
+        <circle cx="76.0" cy="377" r="2.4" fill="#ffffff"/>
+        <circle cx="100.0" cy="340" r="2.4" fill="#ffffff"/>
+        <circle cx="100.0" cy="377" r="2.4" fill="#ffffff"/>
+        <circle cx="124.0" cy="340" r="2.4" fill="#ffffff"/>
+        <circle cx="124.0" cy="377" r="2.4" fill="#ffffff"/>
+        <circle cx="148.0" cy="340" r="2.4" fill="#ffffff"/>
+        <circle cx="148.0" cy="377" r="2.4" fill="#ffffff"/>
+        <circle cx="172.0" cy="340" r="2.4" fill="#ffffff"/>
+        <circle cx="172.0" cy="377" r="2.4" fill="#ffffff"/>
+        <circle cx="196.0" cy="340" r="2.4" fill="#ffffff"/>
+        <circle cx="196.0" cy="377" r="2.4" fill="#ffffff"/>
+        <circle cx="220.0" cy="340" r="2.4" fill="#ffffff"/>
+        <circle cx="220.0" cy="377" r="2.4" fill="#ffffff"/>
+        <circle cx="244.0" cy="340" r="2.4" fill="#ffffff"/>
+        <circle cx="244.0" cy="377" r="2.4" fill="#ffffff"/>
+      </g>
       <text x="154" y="362" text-anchor="middle" fill="#f3e8ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">Ground Link to Blok B</text>
     </g>
     <g id="room-BK1" data-room-code="BK1" data-category="teaching" class="fin-room-shape">
@@ -71,7 +93,20 @@
       <text x="655" y="362" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">Side Exit</text>
     </g>
     <g data-landmark="Stairs" data-category="circulation" class="fin-landmark-shape">
-      <polygon points="294,518 514,518 514,638 294,638" fill="#1f2437" fill-opacity="0.62" stroke="#64748b" stroke-width="1.25" stroke-linejoin="round"/>
+      <polygon points="294,518 514,518 514,638 294,638" fill="#78350f" fill-opacity="0.92" stroke="#fbbf24" stroke-width="2.8" stroke-linejoin="round"/>
+      <g stroke="#fde68a" stroke-opacity="0.72" stroke-width="1.4" pointer-events="none">
+        <line x1="316" y1="522" x2="316" y2="634"/>
+        <line x1="338" y1="522" x2="338" y2="634"/>
+        <line x1="360" y1="522" x2="360" y2="634"/>
+        <line x1="382" y1="522" x2="382" y2="634"/>
+        <line x1="404" y1="522" x2="404" y2="634"/>
+        <line x1="426" y1="522" x2="426" y2="634"/>
+        <line x1="448" y1="522" x2="448" y2="634"/>
+        <line x1="470" y1="522" x2="470" y2="634"/>
+        <line x1="492" y1="522" x2="492" y2="634"/>
+        <line x1="297" y1="522" x2="511" y2="522" stroke="#ffffff" stroke-width="2.2"/>
+        <line x1="297" y1="634" x2="511" y2="634" stroke="#ffffff" stroke-width="2.2"/>
+      </g>
       <path d="M 395 576 h 5 v -4 h 5 v -4 h 5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="404" y="587" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">Stairs</text>
     </g>

@@ -1,0 +1,3635 @@
+{
+  "scale": 0.041666666666666664,
+  "floors": [
+    {
+      "key": "A1",
+      "block": "Blok A",
+      "level": 0,
+      "name": "Aras Bawah",
+      "origin": [
+        0,
+        0
+      ],
+      "elevation": 0,
+      "ox": 36,
+      "oy": 224,
+      "width": 813,
+      "height": 830,
+      "outline": [
+        [
+          80,
+          268
+        ],
+        [
+          805,
+          268
+        ],
+        [
+          805,
+          1010
+        ],
+        [
+          80,
+          1010
+        ]
+      ],
+      "polygons": [
+        {
+          "roomCode": null,
+          "label": "General Office",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              80,
+              268
+            ],
+            [
+              300,
+              268
+            ],
+            [
+              300,
+              560
+            ],
+            [
+              80,
+              560
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.78
+            ]
+          ]
+        },
+        {
+          "roomCode": "PEJABAT-DEKAN-A",
+          "label": "PEJABAT-DEKAN-A",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              300,
+              268
+            ],
+            [
+              577,
+              268
+            ],
+            [
+              577,
+              440
+            ],
+            [
+              300,
+              440
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "PEJABAT-DEKAN-2",
+          "label": "PEJABAT-DEKAN-2",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              577,
+              268
+            ],
+            [
+              805,
+              268
+            ],
+            [
+              805,
+              560
+            ],
+            [
+              577,
+              560
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.22
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Lobby",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              300,
+              445
+            ],
+            [
+              577,
+              445
+            ],
+            [
+              577,
+              738
+            ],
+            [
+              300,
+              738
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Ground Link to Blok B",
+          "category": "bridge",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              80,
+              560
+            ],
+            [
+              300,
+              560
+            ],
+            [
+              300,
+              605
+            ],
+            [
+              80,
+              605
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "BK1",
+          "label": "BK1",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              80,
+              605
+            ],
+            [
+              300,
+              605
+            ],
+            [
+              300,
+              855
+            ],
+            [
+              80,
+              855
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.85
+            ],
+            [
+              1,
+              0.55
+            ]
+          ]
+        },
+        {
+          "roomCode": "THE-CUBES",
+          "label": "THE-CUBES",
+          "category": "social",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              577,
+              605
+            ],
+            [
+              805,
+              605
+            ],
+            [
+              805,
+              855
+            ],
+            [
+              577,
+              855
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.14
+            ],
+            [
+              3,
+              0.16
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Side Exit",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              577,
+              560
+            ],
+            [
+              805,
+              560
+            ],
+            [
+              805,
+              605
+            ],
+            [
+              577,
+              605
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              330,
+              742
+            ],
+            [
+              550,
+              742
+            ],
+            [
+              550,
+              862
+            ],
+            [
+              330,
+              862
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Ladies' Toilet",
+          "category": "amenity",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              80,
+              862
+            ],
+            [
+              185,
+              862
+            ],
+            [
+              185,
+              1010
+            ],
+            [
+              80,
+              1010
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.68
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Men's Toilet",
+          "category": "amenity",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              185,
+              880
+            ],
+            [
+              300,
+              880
+            ],
+            [
+              300,
+              1010
+            ],
+            [
+              185,
+              1010
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.3
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Main Entrance",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              330,
+              875
+            ],
+            [
+              550,
+              875
+            ],
+            [
+              550,
+              1005
+            ],
+            [
+              330,
+              1005
+            ]
+          ],
+          "doors": []
+        }
+      ]
+    },
+    {
+      "key": "A2",
+      "block": "Blok A",
+      "level": 2,
+      "name": "Aras Dua",
+      "origin": [
+        0,
+        0
+      ],
+      "elevation": 96,
+      "ox": 19,
+      "oy": 218,
+      "width": 905,
+      "height": 836,
+      "outline": [
+        [
+          80,
+          262
+        ],
+        [
+          805,
+          262
+        ],
+        [
+          805,
+          490
+        ],
+        [
+          880,
+          490
+        ],
+        [
+          880,
+          625
+        ],
+        [
+          805,
+          625
+        ],
+        [
+          805,
+          1010
+        ],
+        [
+          80,
+          1010
+        ],
+        [
+          80,
+          690
+        ],
+        [
+          63,
+          690
+        ],
+        [
+          63,
+          600
+        ],
+        [
+          80,
+          600
+        ]
+      ],
+      "polygons": [
+        {
+          "roomCode": "CCNA",
+          "label": "CCNA",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              85,
+              262
+            ],
+            [
+              305,
+              262
+            ],
+            [
+              305,
+              515
+            ],
+            [
+              85,
+              515
+            ]
+          ],
+          "doors": [
+            [
+              1,
+              0.14
+            ],
+            [
+              2,
+              0.86
+            ]
+          ]
+        },
+        {
+          "roomCode": "MM2",
+          "label": "MM2",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              350,
+              262
+            ],
+            [
+              452,
+              262
+            ],
+            [
+              452,
+              500
+            ],
+            [
+              350,
+              500
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.28
+            ],
+            [
+              2,
+              0.28
+            ]
+          ]
+        },
+        {
+          "roomCode": "LAB-ADVANCED",
+          "label": "LAB-ADV",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              455,
+              262
+            ],
+            [
+              557,
+              262
+            ],
+            [
+              557,
+              500
+            ],
+            [
+              455,
+              500
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.72
+            ],
+            [
+              2,
+              0.72
+            ]
+          ]
+        },
+        {
+          "roomCode": "MM1",
+          "label": "MM1",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              600,
+              262
+            ],
+            [
+              805,
+              262
+            ],
+            [
+              805,
+              510
+            ],
+            [
+              600,
+              510
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.08
+            ],
+            [
+              2,
+              0.08
+            ]
+          ]
+        },
+        {
+          "roomCode": "LINK-A-TO-B",
+          "label": "LINK-A-TO-B",
+          "category": "bridge",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              90,
+              550
+            ],
+            [
+              305,
+              550
+            ],
+            [
+              305,
+              600
+            ],
+            [
+              90,
+              600
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "PG-LOUNGE",
+          "label": "PG-LOUNGE",
+          "category": "social",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              105,
+              605
+            ],
+            [
+              305,
+              605
+            ],
+            [
+              305,
+              870
+            ],
+            [
+              105,
+              870
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.9
+            ],
+            [
+              1,
+              0.55
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "West Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              63,
+              600
+            ],
+            [
+              105,
+              600
+            ],
+            [
+              105,
+              690
+            ],
+            [
+              63,
+              690
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "East Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              805,
+              490
+            ],
+            [
+              880,
+              490
+            ],
+            [
+              880,
+              625
+            ],
+            [
+              805,
+              625
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Void",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              357,
+              587
+            ],
+            [
+              548,
+              587
+            ],
+            [
+              548,
+              733
+            ],
+            [
+              357,
+              733
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Main Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              410,
+              780
+            ],
+            [
+              500,
+              780
+            ],
+            [
+              500,
+              878
+            ],
+            [
+              410,
+              878
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Foyer",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              355,
+              880
+            ],
+            [
+              550,
+              880
+            ],
+            [
+              550,
+              1005
+            ],
+            [
+              355,
+              1005
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Ladies' Toilet",
+          "category": "amenity",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              85,
+              872
+            ],
+            [
+              185,
+              872
+            ],
+            [
+              185,
+              930
+            ],
+            [
+              85,
+              930
+            ]
+          ],
+          "doors": [
+            [
+              1,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "BILIK-TEKNIKAL-A",
+          "label": "TEKNIKAL-A",
+          "category": "service",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              188,
+              872
+            ],
+            [
+              270,
+              872
+            ],
+            [
+              270,
+              926
+            ],
+            [
+              188,
+              926
+            ]
+          ],
+          "doors": [
+            [
+              1,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "SURAU-P",
+          "label": "SURAU-P",
+          "category": "amenity",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              85,
+              930
+            ],
+            [
+              235,
+              930
+            ],
+            [
+              235,
+              1010
+            ],
+            [
+              85,
+              1010
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.9
+            ]
+          ]
+        },
+        {
+          "roomCode": "LAB-COMP-TECH",
+          "label": "LAB-COMP-TECH",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              595,
+              605
+            ],
+            [
+              805,
+              605
+            ],
+            [
+              805,
+              765
+            ],
+            [
+              595,
+              765
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "PEKOM",
+          "label": "PEKOM",
+          "category": "social",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              595,
+              765
+            ],
+            [
+              805,
+              765
+            ],
+            [
+              805,
+              890
+            ],
+            [
+              595,
+              890
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "STAFF-LOUNGE",
+          "label": "STAFF-LOUNGE",
+          "category": "social",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              595,
+              890
+            ],
+            [
+              805,
+              890
+            ],
+            [
+              805,
+              1010
+            ],
+            [
+              595,
+              1010
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "A3",
+      "block": "Blok A",
+      "level": 3,
+      "name": "Aras Tiga",
+      "origin": [
+        0,
+        0
+      ],
+      "elevation": 192,
+      "ox": 46,
+      "oy": 218,
+      "width": 828,
+      "height": 836,
+      "outline": [
+        [
+          90,
+          262
+        ],
+        [
+          830,
+          262
+        ],
+        [
+          830,
+          1010
+        ],
+        [
+          90,
+          1010
+        ]
+      ],
+      "polygons": [
+        {
+          "roomCode": null,
+          "label": "Lecturer Offices",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              90,
+              262
+            ],
+            [
+              460,
+              262
+            ],
+            [
+              460,
+              400
+            ],
+            [
+              90,
+              400
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "BMF",
+          "label": "BMF",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              460,
+              262
+            ],
+            [
+              830,
+              262
+            ],
+            [
+              830,
+              400
+            ],
+            [
+              460,
+              400
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Lecturer Offices",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              90,
+              400
+            ],
+            [
+              230,
+              400
+            ],
+            [
+              230,
+              880
+            ],
+            [
+              90,
+              880
+            ]
+          ],
+          "doors": [
+            [
+              1,
+              0.9
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Lecturer Offices",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              665,
+              400
+            ],
+            [
+              830,
+              400
+            ],
+            [
+              830,
+              490
+            ],
+            [
+              665,
+              490
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "BS2",
+          "label": "BS2",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              665,
+              490
+            ],
+            [
+              780,
+              490
+            ],
+            [
+              780,
+              690
+            ],
+            [
+              665,
+              690
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Offices",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              780,
+              490
+            ],
+            [
+              830,
+              490
+            ],
+            [
+              830,
+              690
+            ],
+            [
+              780,
+              690
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "LAB-ROBOTIK",
+          "label": "LAB-ROBOTIK",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              665,
+              690
+            ],
+            [
+              830,
+              690
+            ],
+            [
+              830,
+              880
+            ],
+            [
+              665,
+              880
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Foyer",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              235,
+              405
+            ],
+            [
+              660,
+              405
+            ],
+            [
+              660,
+              1005
+            ],
+            [
+              235,
+              1005
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Void",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              370,
+              565
+            ],
+            [
+              550,
+              565
+            ],
+            [
+              550,
+              715
+            ],
+            [
+              370,
+              715
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Main Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              415,
+              790
+            ],
+            [
+              500,
+              790
+            ],
+            [
+              500,
+              880
+            ],
+            [
+              415,
+              880
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "BS1",
+          "label": "BS1",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              500,
+              790
+            ],
+            [
+              580,
+              790
+            ],
+            [
+              580,
+              880
+            ],
+            [
+              500,
+              880
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Men's Toilet",
+          "category": "amenity",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              95,
+              885
+            ],
+            [
+              190,
+              885
+            ],
+            [
+              190,
+              940
+            ],
+            [
+              95,
+              940
+            ]
+          ],
+          "doors": [
+            [
+              1,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "SURAU-L",
+          "label": "SURAU-L",
+          "category": "amenity",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              95,
+              940
+            ],
+            [
+              250,
+              940
+            ],
+            [
+              250,
+              1010
+            ],
+            [
+              95,
+              1010
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.9
+            ]
+          ]
+        },
+        {
+          "roomCode": "BK2",
+          "label": "BK2",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              640,
+              885
+            ],
+            [
+              805,
+              885
+            ],
+            [
+              805,
+              1010
+            ],
+            [
+              640,
+              1010
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "B1",
+      "block": "Blok B",
+      "level": 0,
+      "name": "Aras Bawah",
+      "origin": [
+        -1040,
+        128
+      ],
+      "elevation": -96,
+      "ox": 56,
+      "oy": 86,
+      "width": 988,
+      "height": 548,
+      "outline": [
+        [
+          200,
+          145
+        ],
+        [
+          415,
+          145
+        ],
+        [
+          415,
+          130
+        ],
+        [
+          790,
+          130
+        ],
+        [
+          790,
+          145
+        ],
+        [
+          1000,
+          145
+        ],
+        [
+          1000,
+          290
+        ],
+        [
+          980,
+          290
+        ],
+        [
+          980,
+          335
+        ],
+        [
+          1000,
+          335
+        ],
+        [
+          1000,
+          565
+        ],
+        [
+          845,
+          565
+        ],
+        [
+          845,
+          590
+        ],
+        [
+          322,
+          590
+        ],
+        [
+          322.35428646924373,
+          589.7777478867205
+        ],
+        [
+          299.8579422298687,
+          582.7924473276535
+        ],
+        [
+          277.97900707725995,
+          574.0636372927803
+        ],
+        [
+          256.85237192211747,
+          563.6451337985895
+        ],
+        [
+          236.60828949549187,
+          551.6011703836273
+        ],
+        [
+          217.3715712973838,
+          538.0060020873706
+        ],
+        [
+          199.26081809234253,
+          522.9434476432183
+        ],
+        [
+          182.38768869631372,
+          506.50637270812615
+        ],
+        [
+          166.85621156290878,
+          488.7961173149513
+        ],
+        [
+          152.76214341339536,
+          469.92187107744996
+        ],
+        [
+          140.1923788646684,
+          450
+        ],
+        [
+          129.2244146950418,
+          429.1533290424885
+        ],
+        [
+          119.92587205083947,
+          407.51038486359005
+        ],
+        [
+          112.35407953954211,
+          385.2046034111768
+        ],
+        [
+          106.5557197798583,
+          362.3735072453278
+        ],
+        [
+          102.56654158785688,
+          339.1578576660155
+        ],
+        [
+          100.41113957362785,
+          315.70078687288316
+        ],
+        [
+          100.1028025073328,
+          292.146915507638
+        ],
+        [
+          101.64343138951796,
+          268.6414610197041
+        ],
+        [
+          105.02352773081361,
+          245.3293423523559
+        ],
+        [
+          110.22225211327947,
+          222.3542864692439
+        ],
+        [
+          110,
+          222
+        ],
+        [
+          200,
+          222
+        ]
+      ],
+      "polygons": [
+        {
+          "roomCode": "MM4",
+          "label": "MM4",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              305,
+              210
+            ],
+            [
+              355,
+              210
+            ],
+            [
+              355,
+              292
+            ],
+            [
+              305,
+              292
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "MM3",
+          "label": "MM3",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              358,
+              210
+            ],
+            [
+              410,
+              210
+            ],
+            [
+              410,
+              292
+            ],
+            [
+              358,
+              292
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "NW Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              415,
+              130
+            ],
+            [
+              470,
+              130
+            ],
+            [
+              470,
+              185
+            ],
+            [
+              415,
+              185
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "KK8 Bus Stop Entrance",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              470,
+              130
+            ],
+            [
+              520,
+              130
+            ],
+            [
+              520,
+              185
+            ],
+            [
+              470,
+              185
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "AI4U",
+          "label": "AI4U",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              520,
+              145
+            ],
+            [
+              652,
+              145
+            ],
+            [
+              652,
+              215
+            ],
+            [
+              520,
+              215
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Men's Toilet",
+          "category": "amenity",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              520,
+              215
+            ],
+            [
+              652,
+              215
+            ],
+            [
+              652,
+              292
+            ],
+            [
+              520,
+              292
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Ladies' Toilet",
+          "category": "amenity",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              485,
+              320
+            ],
+            [
+              640,
+              320
+            ],
+            [
+              640,
+              378
+            ],
+            [
+              485,
+              378
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "BILIK-TEKNIKAL-B",
+          "label": "TEKNIKAL-B",
+          "category": "service",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              485,
+              378
+            ],
+            [
+              640,
+              378
+            ],
+            [
+              640,
+              432
+            ],
+            [
+              485,
+              432
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Lecturer Rooms",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              780,
+              145
+            ],
+            [
+              1000,
+              145
+            ],
+            [
+              1000,
+              218
+            ],
+            [
+              780,
+              218
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "MM6",
+          "label": "MM6",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              780,
+              218
+            ],
+            [
+              1000,
+              218
+            ],
+            [
+              1000,
+              292
+            ],
+            [
+              780,
+              292
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Ground Link to Blok A",
+          "category": "bridge",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              880,
+              292
+            ],
+            [
+              1000,
+              292
+            ],
+            [
+              1000,
+              335
+            ],
+            [
+              880,
+              335
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Lecturer Rooms",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              845,
+              335
+            ],
+            [
+              1000,
+              335
+            ],
+            [
+              1000,
+              450
+            ],
+            [
+              845,
+              450
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Meeting Room",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              845,
+              450
+            ],
+            [
+              1000,
+              450
+            ],
+            [
+              1000,
+              565
+            ],
+            [
+              845,
+              565
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Courtyard",
+          "category": "landscape",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              652,
+              215
+            ],
+            [
+              810,
+              215
+            ],
+            [
+              810,
+              515
+            ],
+            [
+              690,
+              515
+            ],
+            [
+              690,
+              290
+            ],
+            [
+              652,
+              290
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Pondok",
+          "category": "service",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              715,
+              445
+            ],
+            [
+              785,
+              445
+            ],
+            [
+              785,
+              495
+            ],
+            [
+              715,
+              495
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Side Entrance",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              415,
+              454
+            ],
+            [
+              470,
+              454
+            ],
+            [
+              470,
+              565
+            ],
+            [
+              415,
+              565
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Exit",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              415,
+              565
+            ],
+            [
+              470,
+              565
+            ],
+            [
+              470,
+              590
+            ],
+            [
+              415,
+              590
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Central Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              540,
+              470
+            ],
+            [
+              610,
+              470
+            ],
+            [
+              610,
+              545
+            ],
+            [
+              540,
+              545
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Lift B",
+          "category": "circulation",
+          "open": false,
+          "icon": "lift",
+          "poly": [
+            [
+              475,
+              480
+            ],
+            [
+              535,
+              480
+            ],
+            [
+              535,
+              540
+            ],
+            [
+              475,
+              540
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "DK2",
+          "label": "DK2",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              150,
+              210
+            ],
+            [
+              302,
+              210
+            ],
+            [
+              302,
+              454
+            ],
+            [
+              209.5992394430422,
+              454.18349580721025
+            ],
+            [
+              199.13271619633636,
+              440.2759220156419
+            ],
+            [
+              189.6800455675428,
+              425.660322964447
+            ],
+            [
+              181.28893873531518,
+              410.41046907098655
+            ],
+            [
+              174.00174876715133,
+              394.6033320750079
+            ],
+            [
+              167.85525684755547,
+              378.3186965333665
+            ],
+            [
+              162.8804866295867,
+              361.63875711740457
+            ],
+            [
+              159.10254764683114,
+              344.6477037455762
+            ],
+            [
+              156.5405085761556,
+              327.43129664531057
+            ],
+            [
+              155.2073009909343,
+              310.07643348893686
+            ],
+            [
+              155.10965409054168,
+              292.67071078849733
+            ],
+            [
+              156.24806073555567,
+              275.30198176325393
+            ],
+            [
+              158.6167749601055,
+              258.05791291149615
+            ],
+            [
+              162.20384097391926,
+              241.02554152480147
+            ],
+            [
+              166.9911535076874,
+              224.2908363781378
+            ]
+          ],
+          "doors": [
+            [
+              1,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Garden",
+          "category": "landscape",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              415,
+              395
+            ],
+            [
+              470,
+              395
+            ],
+            [
+              470,
+              454
+            ],
+            [
+              415,
+              454
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "DK1",
+          "label": "DK1",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              415,
+              454
+            ],
+            [
+              209.5992394430422,
+              454.18349580721025
+            ],
+            [
+              219.65621365566508,
+              465.8346125722519
+            ],
+            [
+              230.42492240175036,
+              476.83125588409877
+            ],
+            [
+              241.86286650763216,
+              487.13002701548737
+            ],
+            [
+              253.9249056334241,
+              496.69028142182304
+            ],
+            [
+              266.56343642131833,
+              505.4742891466289
+            ],
+            [
+              279.7285803642905,
+              513.4473837244464
+            ],
+            [
+              293.3683806537798,
+              520.5780989935374
+            ],
+            [
+              307.42900722947553,
+              526.8382932784486
+            ],
+            [
+              321.8549692219729,
+              532.2032604523486
+            ],
+            [
+              336.5893339498824,
+              536.6518274408218
+            ],
+            [
+              337,
+              590
+            ],
+            [
+              415,
+              590
+            ]
+          ],
+          "doors": [
+            [
+              13,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "BT6",
+          "label": "BT6",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              163.34817255917824,
+              236.58933394988253
+            ],
+            [
+              161.40014007705327,
+              244.3663155565786
+            ],
+            [
+              159.70760630120853,
+              252.20287110604866
+            ],
+            [
+              158.27238363920466,
+              260.0906090183258
+            ],
+            [
+              157.09600896341644,
+              268.02108290608743
+            ],
+            [
+              156.17974196531176,
+              275.98580061925765
+            ],
+            [
+              155.52456380654215,
+              283.976233338615
+            ],
+            [
+              155.13117606829042,
+              291.98382470866494
+            ],
+            [
+              155,
+              300.00000000000006
+            ],
+            [
+              100,
+              300.00000000000006
+            ],
+            [
+              100.16062375709032,
+              290.1842751534673
+            ],
+            [
+              100.64232302841896,
+              280.3790612309571
+            ],
+            [
+              101.44458199834094,
+              270.59485790113183
+            ],
+            [
+              102.56654158785688,
+              260.8421423339846
+            ],
+            [
+              104.00700037453629,
+              251.1313579816234
+            ],
+            [
+              105.76441587903082,
+              241.4729033951616
+            ],
+            [
+              107.83690621679989,
+              231.8771210896881
+            ],
+            [
+              110.22225211327947,
+              222.3542864692439
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "BT5",
+          "label": "BT5",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              155,
+              300.00000000000006
+            ],
+            [
+              155.13117606829042,
+              308.01617529133523
+            ],
+            [
+              155.52456380654215,
+              316.0237666613851
+            ],
+            [
+              156.1797419653118,
+              324.0141993807424
+            ],
+            [
+              157.09600896341647,
+              331.9789170939126
+            ],
+            [
+              158.27238363920466,
+              339.9093909816743
+            ],
+            [
+              159.70760630120856,
+              347.7971288939514
+            ],
+            [
+              161.40014007705327,
+              355.63368444342143
+            ],
+            [
+              163.3481725591783,
+              363.41066605011764
+            ],
+            [
+              110.22225211327952,
+              377.6457135307563
+            ],
+            [
+              107.83690621679989,
+              368.122878910312
+            ],
+            [
+              105.76441587903088,
+              358.52709660483845
+            ],
+            [
+              104.00700037453629,
+              348.86864201837665
+            ],
+            [
+              102.56654158785688,
+              339.1578576660155
+            ],
+            [
+              101.44458199834094,
+              329.4051420988682
+            ],
+            [
+              100.64232302841896,
+              319.62093876904294
+            ],
+            [
+              100.16062375709032,
+              309.81572484653293
+            ],
+            [
+              100,
+              300.00000000000006
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "BT4",
+          "label": "BT4",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              163.3481725591783,
+              363.41066605011764
+            ],
+            [
+              165.54961774560883,
+              371.1197459273433
+            ],
+            [
+              168.00211827369912,
+              378.75266899927465
+            ],
+            [
+              170.7030479444552,
+              386.3012617407022
+            ],
+            [
+              173.64951453473475,
+              393.75744092944706
+            ],
+            [
+              176.83836289431196,
+              401.1132223020768
+            ],
+            [
+              180.26617832449136,
+              408.36072910365533
+            ],
+            [
+              183.92929023465305,
+              415.49220052236944
+            ],
+            [
+              187.8237760728125,
+              422.5
+            ],
+            [
+              140.1923788646684,
+              450
+            ],
+            [
+              135.42362069549353,
+              441.41902104779933
+            ],
+            [
+              130.93817754019352,
+              432.6866070657004
+            ],
+            [
+              126.74085252364728,
+              423.8121089413185
+            ],
+            [
+              122.83614024661398,
+              414.80502970952693
+            ],
+            [
+              119.22822197280226,
+              405.67501437637003
+            ],
+            [
+              115.9209611514683,
+              396.4318395909485
+            ],
+            [
+              112.91789928033734,
+              387.08540317633873
+            ],
+            [
+              110.22225211327952,
+              377.6457135307563
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "BT3",
+          "label": "BT3",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              187.8237760728125,
+              422.5
+            ],
+            [
+              191.9454655259882,
+              429.3766234093402
+            ],
+            [
+              196.2899449858764,
+              436.11470708980255
+            ],
+            [
+              200.85256227505428,
+              442.70703573261153
+            ],
+            [
+              205.62843162864735,
+              449.1465501071365
+            ],
+            [
+              210.61243892612944,
+              455.42635462009315
+            ],
+            [
+              215.7992471676505,
+              461.5397246995168
+            ],
+            [
+              221.18330218903034,
+              467.4801139956036
+            ],
+            [
+              226.75883860929588,
+              473.2411613907042
+            ],
+            [
+              187.86796564403576,
+              512.1320343559643
+            ],
+            [
+              181.04077819064938,
+              505.07769060686144
+            ],
+            [
+              174.44805775630672,
+              497.8037445300206
+            ],
+            [
+              168.0968639911789,
+              490.3179852490937
+            ],
+            [
+              161.99399791262942,
+              482.62842870261613
+            ],
+            [
+              156.14599462251547,
+              474.7433090603406
+            ],
+            [
+              150.5591163092364,
+              466.67106990588064
+            ],
+            [
+              145.23934554202637,
+              458.42035519511046
+            ],
+            [
+              140.1923788646684,
+              450
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "BT2",
+          "label": "BT2",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              226.75883860929588,
+              473.2411613907042
+            ],
+            [
+              232.51988600439657,
+              478.8166978109698
+            ],
+            [
+              238.46027530048315,
+              484.20075283234945
+            ],
+            [
+              244.57364537990688,
+              489.3875610738706
+            ],
+            [
+              250.85344989286344,
+              494.3715683713526
+            ],
+            [
+              257.29296426738847,
+              499.14743772494575
+            ],
+            [
+              263.88529291019745,
+              503.71005501412355
+            ],
+            [
+              270.62337659065986,
+              508.0545344740118
+            ],
+            [
+              277.50000000000006,
+              512.1762239271875
+            ],
+            [
+              250.00000000000006,
+              559.8076211353316
+            ],
+            [
+              241.5796448048896,
+              554.7606544579737
+            ],
+            [
+              233.3289300941193,
+              549.4408836907635
+            ],
+            [
+              225.2566909396594,
+              543.8540053774846
+            ],
+            [
+              217.3715712973838,
+              538.0060020873706
+            ],
+            [
+              209.68201475090638,
+              531.9031360088211
+            ],
+            [
+              202.19625546997935,
+              525.5519422436932
+            ],
+            [
+              194.92230939313865,
+              518.9592218093508
+            ],
+            [
+              187.86796564403576,
+              512.1320343559643
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "BT1",
+          "label": "BT1",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              277.50000000000006,
+              512.1762239271875
+            ],
+            [
+              284.50779947763067,
+              516.070709765347
+            ],
+            [
+              291.6392708963447,
+              519.7338216755086
+            ],
+            [
+              298.8867776979233,
+              523.1616371056881
+            ],
+            [
+              306.242559070553,
+              526.3504854652653
+            ],
+            [
+              313.6987382592978,
+              529.2969520555448
+            ],
+            [
+              321.2473310007254,
+              531.9978817263009
+            ],
+            [
+              328.8802540726567,
+              534.4503822543911
+            ],
+            [
+              336.5893339498824,
+              536.6518274408218
+            ],
+            [
+              322.35428646924373,
+              589.7777478867205
+            ],
+            [
+              312.91459682366127,
+              587.0821007196627
+            ],
+            [
+              303.56816040905153,
+              584.0790388485317
+            ],
+            [
+              294.32498562362997,
+              580.7717780271978
+            ],
+            [
+              285.19497029047307,
+              577.1638597533861
+            ],
+            [
+              276.1878910586816,
+              573.2591474763528
+            ],
+            [
+              267.31339293429966,
+              569.0618224598065
+            ],
+            [
+              258.5809789522008,
+              564.5763793045066
+            ],
+            [
+              250.00000000000006,
+              559.8076211353316
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Main Entrance",
+          "category": "circulation",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              650,
+              505
+            ],
+            [
+              840,
+              505
+            ],
+            [
+              840,
+              588
+            ],
+            [
+              650,
+              588
+            ]
+          ],
+          "doors": []
+        }
+      ]
+    },
+    {
+      "key": "B2",
+      "block": "Blok B",
+      "level": 2,
+      "name": "Aras Dua",
+      "origin": [
+        -1040,
+        128
+      ],
+      "elevation": 0,
+      "ox": 26,
+      "oy": 96,
+      "width": 958,
+      "height": 683,
+      "outline": [
+        [
+          70,
+          140
+        ],
+        [
+          940,
+          140
+        ],
+        [
+          940,
+          735
+        ],
+        [
+          70,
+          735
+        ]
+      ],
+      "polygons": [
+        {
+          "roomCode": null,
+          "label": "Lecturer Offices",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              70,
+              140
+            ],
+            [
+              170,
+              140
+            ],
+            [
+              170,
+              295
+            ],
+            [
+              70,
+              295
+            ]
+          ],
+          "doors": [
+            [
+              1,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "LAB-IS",
+          "label": "LAB-IS",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              70,
+              295
+            ],
+            [
+              170,
+              295
+            ],
+            [
+              170,
+              455
+            ],
+            [
+              70,
+              455
+            ]
+          ],
+          "doors": [
+            [
+              1,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "BS3",
+          "label": "BS3",
+          "category": "teaching",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              70,
+              490
+            ],
+            [
+              170,
+              490
+            ],
+            [
+              170,
+              590
+            ],
+            [
+              70,
+              590
+            ]
+          ],
+          "doors": [
+            [
+              1,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Lecturer Offices",
+          "category": "office",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              70,
+              590
+            ],
+            [
+              170,
+              590
+            ],
+            [
+              170,
+              735
+            ],
+            [
+              70,
+              735
+            ]
+          ],
+          "doors": [
+            [
+              1,
+              0.2
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "Toilet",
+          "category": "amenity",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              355,
+              255
+            ],
+            [
+              425,
+              255
+            ],
+            [
+              425,
+              340
+            ],
+            [
+              355,
+              340
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "UG-LOUNGE",
+          "label": "UG-LOUNGE",
+          "category": "social",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              355,
+              385
+            ],
+            [
+              590,
+              385
+            ],
+            [
+              590,
+              535
+            ],
+            [
+              355,
+              535
+            ]
+          ],
+          "doors": [
+            [
+              0,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": null,
+          "label": "NW Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              300,
+              155
+            ],
+            [
+              410,
+              155
+            ],
+            [
+              410,
+              225
+            ],
+            [
+              300,
+              225
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Central Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              300,
+              580
+            ],
+            [
+              410,
+              580
+            ],
+            [
+              410,
+              650
+            ],
+            [
+              300,
+              650
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "East Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              800,
+              555
+            ],
+            [
+              858,
+              555
+            ],
+            [
+              858,
+              622
+            ],
+            [
+              800,
+              622
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Lift B",
+          "category": "circulation",
+          "open": false,
+          "icon": "lift",
+          "poly": [
+            [
+              195,
+              665
+            ],
+            [
+              258,
+              665
+            ],
+            [
+              258,
+              735
+            ],
+            [
+              195,
+              735
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "LAB-CSN",
+          "label": "LAB-CSN",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              450,
+              140
+            ],
+            [
+              613,
+              140
+            ],
+            [
+              613,
+              240
+            ],
+            [
+              450,
+              240
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "LAB-VLSI",
+          "label": "LAB-VLSI",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              613,
+              140
+            ],
+            [
+              776,
+              140
+            ],
+            [
+              776,
+              240
+            ],
+            [
+              613,
+              240
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "LAB-AI",
+          "label": "LAB-AI",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              776,
+              140
+            ],
+            [
+              940,
+              140
+            ],
+            [
+              940,
+              240
+            ],
+            [
+              776,
+              240
+            ]
+          ],
+          "doors": [
+            [
+              2,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "LAB-HCI",
+          "label": "LAB-HCI",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              780,
+              240
+            ],
+            [
+              940,
+              240
+            ],
+            [
+              940,
+              388
+            ],
+            [
+              780,
+              388
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "LAB-MM",
+          "label": "LAB-MM",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              780,
+              388
+            ],
+            [
+              940,
+              388
+            ],
+            [
+              940,
+              535
+            ],
+            [
+              780,
+              535
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "B3",
+      "block": "Blok B",
+      "level": 3,
+      "name": "Aras Tiga",
+      "origin": [
+        -1040,
+        128
+      ],
+      "elevation": 96,
+      "ox": 26,
+      "oy": 96,
+      "width": 903,
+      "height": 668,
+      "outline": [
+        [
+          70,
+          140
+        ],
+        [
+          885,
+          140
+        ],
+        [
+          885,
+          720
+        ],
+        [
+          70,
+          720
+        ]
+      ],
+      "polygons": [
+        {
+          "roomCode": null,
+          "label": "Toilet",
+          "category": "amenity",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              430,
+              205
+            ],
+            [
+              510,
+              205
+            ],
+            [
+              510,
+              305
+            ],
+            [
+              430,
+              305
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": "STROUSTRUP-2",
+          "label": "STROUSTRUP-2",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              430,
+              305
+            ],
+            [
+              510,
+              305
+            ],
+            [
+              510,
+              450
+            ],
+            [
+              430,
+              450
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "STROUSTRUP-1",
+          "label": "STROUSTRUP-1",
+          "category": "lab",
+          "open": false,
+          "icon": null,
+          "poly": [
+            [
+              430,
+              450
+            ],
+            [
+              650,
+              450
+            ],
+            [
+              650,
+              550
+            ],
+            [
+              430,
+              550
+            ]
+          ],
+          "doors": [
+            [
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "roomCode": "LINK-B-TO-A",
+          "label": "LINK-B-TO-A",
+          "category": "bridge",
+          "open": true,
+          "icon": null,
+          "poly": [
+            [
+              670,
+              425
+            ],
+            [
+              880,
+              425
+            ],
+            [
+              880,
+              468
+            ],
+            [
+              670,
+              468
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "NW Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              172,
+              205
+            ],
+            [
+              288,
+              205
+            ],
+            [
+              288,
+              275
+            ],
+            [
+              172,
+              275
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Central Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              310,
+              650
+            ],
+            [
+              422,
+              650
+            ],
+            [
+              422,
+              715
+            ],
+            [
+              310,
+              715
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "East Stairs",
+          "category": "circulation",
+          "open": false,
+          "icon": "stairs",
+          "poly": [
+            [
+              738,
+              470
+            ],
+            [
+              880,
+              470
+            ],
+            [
+              880,
+              532
+            ],
+            [
+              738,
+              532
+            ]
+          ],
+          "doors": []
+        },
+        {
+          "roomCode": null,
+          "label": "Lift B",
+          "category": "circulation",
+          "open": false,
+          "icon": "lift",
+          "poly": [
+            [
+              170,
+              660
+            ],
+            [
+              282,
+              660
+            ],
+            [
+              282,
+              715
+            ],
+            [
+              170,
+              715
+            ]
+          ],
+          "doors": []
+        }
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "bridge-upper",
+      "label": "Upper Bridge (Blok A Aras Dua ↔ Blok B Aras Tiga)",
+      "poly": [
+        [
+          -160,
+          553
+        ],
+        [
+          80,
+          553
+        ],
+        [
+          80,
+          596
+        ],
+        [
+          -160,
+          596
+        ]
+      ],
+      "elevation": 96,
+      "levels": [
+        "A2",
+        "B3"
+      ]
+    },
+    {
+      "id": "bridge-ground",
+      "label": "Ground Walkway (Blok A Aras Bawah ↔ Blok B Aras Bawah)",
+      "from": [
+        -40,
+        -96,
+        420
+      ],
+      "to": [
+        80,
+        0,
+        560
+      ],
+      "width": 44,
+      "levels": [
+        "A1",
+        "B1"
+      ]
+    }
+  ]
+}

@@ -1,472 +1,520 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
-import { createRoutePlanner } from "../lib/routing/route.ts";
-import { buildNavigationGraph } from "../lib/routing/graph.ts";
-import { estimateTraversalSeconds } from "../lib/routing/timing.ts";
-import { generateDirections } from "../lib/routing/directions.ts";
+import {
+  BRIDGE_PENALTY_SECONDS,
+  LIFT_PENALTY_SECONDS,
+  STAIRS_PENALTY_SECONDS,
+  WALKING_SPEED_MPS,
+  computeRoute,
+  formatWalkingTime,
+  rankFacultyEntrances,
+} from "../lib/routing/engine.ts";
+import { buildNavigateHref, parseQrStartCode } from "../lib/routing/qr.ts";
 
-// Synthetic geometry only. These fixtures are not faculty floor plans or routes.
-const floors = [
-  { id: "a0", block: "Blok A", level: 0, name: "Aras Bawah" },
-  { id: "a2", block: "Blok A", level: 2, name: "Aras Dua" },
-  { id: "b0", block: "Blok B", level: 0, name: "Aras Bawah" },
-  { id: "b3", block: "Blok B", level: 3, name: "Aras Tiga" },
-];
+function buildMockCampusGraph() {
+  const floors = [
+    {
+      id: "f-a0",
+      block: "Blok A",
+      level: 0,
+      name: "Aras Bawah",
+      svg_path: "/maps/block-a-l0.svg",
+      svg_width: 1000,
+      svg_height: 600,
+    },
+    {
+      id: "f-a2",
+      block: "Blok A",
+      level: 2,
+      name: "Aras Dua",
+      svg_path: "/maps/block-a-l2.svg",
+      svg_width: 1000,
+      svg_height: 600,
+    },
+    {
+      id: "f-b3",
+      block: "Blok B",
+      level: 3,
+      name: "Aras Tiga",
+      svg_path: "/maps/block-b-l3.svg",
+      svg_width: 1000,
+      svg_height: 600,
+    },
+    {
+      id: "f-b2",
+      block: "Blok B",
+      level: 2,
+      name: "Aras Dua",
+      svg_path: "/maps/block-b-l2.svg",
+      svg_width: 1000,
+      svg_height: 600,
+    },
+  ];
 
-function node(id, x = 0, y = 0, overrides = {}) {
-  return { id, floorId: "a0", kind: "corridor", x, y, ...overrides };
-}
-
-function edge(from, to, distanceMeters, overrides = {}) {
-  return {
-    id: `${from}:${to}`,
-    fromNodeId: from,
-    toNodeId: to,
-    distanceMeters,
-    ...overrides,
-  };
-}
-
-function data(nodes, edges) {
-  return { floors, nodes, edges };
-}
-
-function getRoute(planner, start, destination) {
-  const result = planner.findRoute(start, destination);
-  assert.equal(result.ok, true, JSON.stringify(result));
-  return result.route;
-}
-
-function assertClose(actual, expected) {
-  assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} != ${expected}`);
-}
-
-test("finds the shortest weighted path in start-to-destination order", () => {
-  const planner = createRoutePlanner(
-    data(
-      [node("start"), node("detour", 9000), node("end", 1)],
-      [
-        edge("start", "end", 100),
-        edge("start", "detour", 10),
-        edge("detour", "end", 10),
-      ],
-    ),
-  );
-  const route = getRoute(planner, "start", "end");
-  assert.deepEqual(route.nodeIds, ["start", "detour", "end"]);
-  assert.equal(route.totalDistanceMeters, 20);
-  assertClose(route.estimatedWalkingSeconds, 20 / 1.3);
-  assert.deepEqual(
-    route.legs.map((leg) => leg.edgeId),
-    ["start:detour", "detour:end"],
-  );
-});
-
-test("preserves one-way edges and supports asymmetric reverse distances", () => {
-  const planner = createRoutePlanner(
-    data(
-      [node("a"), node("b", 10)],
-      [edge("a", "b", 10, { bidirectional: false })],
-    ),
-  );
-  assert.equal(getRoute(planner, "a", "b").totalDistanceMeters, 10);
-  assert.equal(planner.findRoute("b", "a").error.code, "no_route");
-
-  const asymmetric = createRoutePlanner(
-    data(
-      [node("a"), node("b", 10)],
-      [
-        edge("a", "b", 10, { bidirectional: false }),
-        edge("b", "a", 25, { bidirectional: false }),
-      ],
-    ),
-  );
-  assert.equal(getRoute(asymmetric, "b", "a").totalDistanceMeters, 25);
-});
-
-test("reuses a graph for repeated queries without leaking search state", () => {
-  const planner = createRoutePlanner(
-    data(
-      [node("a"), node("b", 10), node("isolated", 20)],
-      [edge("a", "b", 10)],
-    ),
-  );
-  assert.deepEqual(getRoute(planner, "a", "b").nodeIds, ["a", "b"]);
-  assert.equal(planner.findRoute("a", "isolated").error.code, "no_route");
-  assert.deepEqual(getRoute(planner, "b", "a").nodeIds, ["b", "a"]);
-});
-
-test("returns useful results for unknown, disconnected, and identical endpoints", () => {
-  const planner = createRoutePlanner(
-    data([node("a", 0, 0, { landmarkLabel: "Test entrance" }), node("b")], []),
-  );
-  assert.equal(planner.findRoute("missing", "a").error.code, "unknown_start");
-  assert.equal(
-    planner.findRoute("a", "missing").error.code,
-    "unknown_destination",
-  );
-  assert.equal(planner.findRoute("a", "b").error.code, "no_route");
-  const route = getRoute(planner, "a", "a");
-  assert.deepEqual(route.nodeIds, ["a"]);
-  assert.deepEqual(route.legs, []);
-  assert.equal(route.totalDistanceMeters, 0);
-  assert.equal(route.estimatedWalkingSeconds, 0);
-  assert.equal(route.segments[0].points.length, 1);
-  assert.equal(
-    route.directions[0].instruction,
-    "You are already at Test entrance.",
-  );
-  assert.equal(createRoutePlanner(data([], [])).findRoute("a", "a").ok, false);
-});
-
-test("handles zero-distance edges and zero-distance cycles", () => {
-  const route = getRoute(
-    createRoutePlanner(
-      data(
-        [node("a"), node("b"), node("c", 5)],
-        [edge("a", "b", 0), edge("b", "c", 5)],
-      ),
-    ),
-    "a",
-    "c",
-  );
-  assert.deepEqual(route.nodeIds, ["a", "b", "c"]);
-  assert.equal(route.totalDistanceMeters, 5);
-  assert.ok(
-    route.directions.every((step) => !step.instruction.includes("NaN")),
-  );
-});
-
-function multiFloorData() {
-  return data(
-    [
-      node("entrance", 0, 10, { kind: "entrance" }),
-      node("stairs0", 10, 10, { kind: "stairs", landmarkLabel: "Test stairs" }),
-      node("stairs2", 10, 70, { kind: "stairs", floorId: "a2" }),
-      node("junction", 20, 70, { floorId: "a2" }),
-      node("bridgeA", 40, 70, { floorId: "a2", kind: "block_connector" }),
-      node("bridgeB", 300, 100, { floorId: "b3", kind: "block_connector" }),
-      node("lift3", 320, 100, { floorId: "b3", kind: "lift" }),
-      node("lift0", 0, 20, { floorId: "b0", kind: "lift" }),
-      node("room", 20, 20, {
-        floorId: "b0",
-        kind: "room_door",
-        landmarkLabel: "Test room",
-      }),
-    ],
-    [
-      edge("entrance", "stairs0", 10),
-      edge("stairs0", "stairs2", 8),
-      edge("stairs2", "junction", 10),
-      edge("junction", "bridgeA", 20),
-      edge("bridgeA", "bridgeB", 15),
-      edge("bridgeB", "lift3", 20),
-      edge("lift3", "lift0", 12),
-      edge("lift0", "room", 20),
-    ],
-  );
-}
-
-test("routes through stairs, the unequal-level bridge, and a lift", () => {
-  const route = getRoute(
-    createRoutePlanner(multiFloorData()),
-    "entrance",
-    "room",
-  );
-  assert.equal(route.totalDistanceMeters, 115);
-  assertClose(route.estimatedWalkingSeconds, 115 / 1.3 + 20 + 30);
-  assert.deepEqual(
-    route.segments.map((segment) => segment.floorId),
-    ["a0", "a2", "b3", "b0"],
-  );
-  assert.equal(
-    route.legs.find((leg) => leg.edgeId === "bridgeA:bridgeB").kind,
-    "bridge",
-  );
-  assert.match(
-    route.directions.find((step) => step.kind === "stairs").instruction,
-    /up to Aras Dua/,
-  );
-  assert.match(
-    route.directions.find((step) => step.kind === "bridge").instruction,
-    /Blok B, Aras Tiga/,
-  );
-  assert.match(
-    route.directions.find((step) => step.kind === "lift").instruction,
-    /Aras Bawah/,
-  );
-  assert.equal(route.directions.at(-1).instruction, "Arrive at Test room.");
-  assert.equal(
-    route.directions.find((step) => step.fromNodeId === "bridgeB").kind,
-    "walk",
-  );
-  assertClose(
-    route.directions.reduce((sum, step) => sum + step.distanceMeters, 0),
-    115,
-  );
-  assertClose(
-    route.directions.reduce((sum, step) => sum + step.estimatedSeconds, 0),
-    route.estimatedWalkingSeconds,
-  );
-  assert.deepEqual(JSON.parse(JSON.stringify(route)), route);
-});
-
-test("reverses bridge and stair instructions without assuming consecutive levels", () => {
-  const route = getRoute(
-    createRoutePlanner(multiFloorData()),
-    "room",
-    "entrance",
-  );
-  assert.match(
-    route.directions.find((step) => step.kind === "bridge").instruction,
-    /Blok A, Aras Dua/,
-  );
-  assert.match(
-    route.directions.find((step) => step.kind === "stairs").instruction,
-    /down to Aras Bawah/,
-  );
-});
-
-test("transition penalties affect route choice but never inflate physical distance", () => {
-  const input = data(
-    [
-      node("start", 0, 0, { kind: "stairs" }),
-      node("upper1", 0, 0, { floorId: "a2", kind: "stairs" }),
-      node("upper2", 10, 0, { floorId: "a2", kind: "stairs" }),
-      node("end", 10, 0, { kind: "stairs" }),
-    ],
-    [
-      edge("start", "end", 40),
-      edge("start", "upper1", 8),
-      edge("upper1", "upper2", 8),
-      edge("upper2", "end", 8),
-    ],
-  );
-  const defaultRoute = getRoute(createRoutePlanner(input), "start", "end");
-  assert.deepEqual(defaultRoute.nodeIds, ["start", "end"]);
-  assert.equal(defaultRoute.totalDistanceMeters, 40);
-  const withoutPenalty = getRoute(
-    createRoutePlanner(input, { stairsPenaltySeconds: 0 }),
-    "start",
-    "end",
-  );
-  assert.equal(withoutPenalty.totalDistanceMeters, 24);
-  assert.deepEqual(
-    withoutPenalty.segments.map((segment) => segment.floorId),
-    ["a0", "a2", "a0"],
-  );
-  assert.deepEqual(
-    withoutPenalty.segments[0].points.map((point) => point.nodeId),
-    ["start"],
-  );
-  assert.deepEqual(
-    withoutPenalty.segments[2].points.map((point) => point.nodeId),
-    ["end"],
-  );
-});
-
-for (const [description, end, expected] of [
-  ["right", [10, 10], "turn_right"],
-  ["left", [10, -10], "turn_left"],
-  ["around", [0, 0], "turn_around"],
-]) {
-  test(`generates a ${description} turn using SVG coordinates`, () => {
-    const route = getRoute(
-      createRoutePlanner(
-        data(
-          [node("a"), node("b", 10), node("c", ...end)],
-          [edge("a", "b", 10), edge("b", "c", 10)],
-        ),
-      ),
-      "a",
-      "c",
-    );
-    assert.deepEqual(
-      route.directions.map((step) => step.kind),
-      ["walk", expected, "arrive"],
-    );
-  });
-}
-
-test("merges straight walks but keeps intermediate landmarks visible", () => {
   const nodes = [
-    node("a"),
-    node("b", 10),
-    node("c", 20, 0, { landmarkLabel: "Test lab" }),
+    {
+      id: "n-a0-ent",
+      floor_id: "f-a0",
+      x: 0,
+      y: 0,
+      node_type: "entrance",
+      landmark_label: "Blok A Main Entrance",
+    },
+    {
+      id: "n-a0-stairs",
+      floor_id: "f-a0",
+      x: 10,
+      y: 0,
+      node_type: "stairs",
+      landmark_label: "Stairs A",
+    },
+    {
+      id: "n-a0-lift",
+      floor_id: "f-a0",
+      x: 15,
+      y: 5,
+      node_type: "lift",
+      landmark_label: "Lift A",
+    },
+    {
+      id: "n-a2-stairs",
+      floor_id: "f-a2",
+      x: 10,
+      y: 0,
+      node_type: "stairs",
+      landmark_label: "Stairs A",
+    },
+    {
+      id: "n-a2-lift",
+      floor_id: "f-a2",
+      x: 15,
+      y: 5,
+      node_type: "lift",
+      landmark_label: "Lift A",
+    },
+    {
+      id: "n-a2-corridor",
+      floor_id: "f-a2",
+      x: 25,
+      y: 0,
+      node_type: "corridor",
+      landmark_label: "MM1",
+    },
+    {
+      id: "n-a2-bridge",
+      floor_id: "f-a2",
+      x: 40,
+      y: 0,
+      node_type: "block_connector",
+      landmark_label: "LINK-A-TO-B",
+    },
+    {
+      id: "n-b3-bridge",
+      floor_id: "f-b3",
+      x: 0,
+      y: 0,
+      node_type: "block_connector",
+      landmark_label: "LINK-B-TO-A",
+    },
+    {
+      id: "n-b3-lift",
+      floor_id: "f-b3",
+      x: 12,
+      y: 0,
+      node_type: "lift",
+      landmark_label: "Lift B",
+    },
+    {
+      id: "n-b2-lift",
+      floor_id: "f-b2",
+      x: 12,
+      y: 0,
+      node_type: "lift",
+      landmark_label: "Lift B",
+    },
+    {
+      id: "n-b2-bs3",
+      floor_id: "f-b2",
+      x: 24,
+      y: 0,
+      node_type: "room_door",
+      landmark_label: null,
+    },
+    {
+      id: "n-isolated",
+      floor_id: "f-a0",
+      x: 99,
+      y: 99,
+      node_type: "room_door",
+      landmark_label: "Isolated Room",
+    },
   ];
-  const edges = [edge("a", "b", 10), edge("b", "c", 10)];
-  const straight = getRoute(createRoutePlanner(data(nodes, edges)), "a", "c");
-  assert.equal(straight.directions.length, 2);
-  assert.equal(
-    straight.directions[0].instruction,
-    "Walk 20 m toward Test lab.",
-  );
-  const landmark = getRoute(
-    createRoutePlanner(
-      data(
-        nodes.map((point) =>
-          point.id === "b" ? { ...point, landmarkLabel: "Test lift" } : point,
-        ),
-        edges,
-      ),
-    ),
-    "a",
-    "c",
-  );
-  assert.equal(landmark.directions.length, 3);
-  assert.match(landmark.directions[0].instruction, /Test lift/);
-  assert.match(landmark.directions[1].instruction, /Test lab/);
-});
 
-test("does not invent a turn at coincident SVG points or display zero for a short walk", () => {
-  const route = getRoute(
-    createRoutePlanner(
-      data(
-        [node("a"), node("b"), node("c", 0, 1)],
-        [edge("a", "b", 0), edge("b", "c", 0.2)],
-      ),
-    ),
-    "a",
-    "c",
-  );
-  assert.deepEqual(
-    route.directions.map((step) => step.kind),
-    ["walk", "arrive"],
-  );
-  assert.match(route.directions[0].instruction, /less than 1 m/);
-});
+  const edges = [
+    {
+      id: "e1",
+      from_node_id: "n-a0-ent",
+      to_node_id: "n-a0-stairs",
+      distance: 12,
+      is_bidirectional: true,
+    },
+    {
+      id: "e2",
+      from_node_id: "n-a0-ent",
+      to_node_id: "n-a0-lift",
+      distance: 18,
+      is_bidirectional: true,
+    },
+    {
+      id: "e3",
+      from_node_id: "n-a0-stairs",
+      to_node_id: "n-a2-stairs",
+      distance: 6,
+      is_bidirectional: true,
+    },
+    {
+      id: "e4",
+      from_node_id: "n-a0-lift",
+      to_node_id: "n-a2-lift",
+      distance: 4,
+      is_bidirectional: true,
+    },
+    {
+      id: "e5",
+      from_node_id: "n-a2-stairs",
+      to_node_id: "n-a2-corridor",
+      distance: 15,
+      is_bidirectional: true,
+    },
+    {
+      id: "e6",
+      from_node_id: "n-a2-lift",
+      to_node_id: "n-a2-corridor",
+      distance: 14,
+      is_bidirectional: true,
+    },
+    {
+      id: "e7",
+      from_node_id: "n-a2-corridor",
+      to_node_id: "n-a2-bridge",
+      distance: 15,
+      is_bidirectional: true,
+    },
+    {
+      id: "e8",
+      from_node_id: "n-a2-bridge",
+      to_node_id: "n-b3-bridge",
+      distance: 20,
+      is_bidirectional: true,
+    },
+    {
+      id: "e9",
+      from_node_id: "n-b3-bridge",
+      to_node_id: "n-b3-lift",
+      distance: 12,
+      is_bidirectional: true,
+    },
+    {
+      id: "e10",
+      from_node_id: "n-b3-lift",
+      to_node_id: "n-b2-lift",
+      distance: 4,
+      is_bidirectional: true,
+    },
+    {
+      id: "e11",
+      from_node_id: "n-b2-lift",
+      to_node_id: "n-b2-bs3",
+      distance: 12,
+      is_bidirectional: true,
+    },
+  ];
 
-test("walking time uses measured distance plus a penalty per transition edge", () => {
-  assertClose(estimateTraversalSeconds(130, "walk"), 100);
-  assertClose(estimateTraversalSeconds(13, "stairs"), 30);
-  assertClose(estimateTraversalSeconds(13, "lift"), 40);
-  assertClose(estimateTraversalSeconds(13, "bridge"), 10);
-  assertClose(
-    estimateTraversalSeconds(13, "lift", {
-      walkingSpeedMetersPerSecond: 1,
-      stairsPenaltySeconds: 5,
-      liftPenaltySeconds: 7,
-    }),
-    20,
-  );
-  assert.throws(() => estimateTraversalSeconds(-1, "walk"));
-  assert.throws(() => estimateTraversalSeconds(Infinity, "walk"));
-  assert.throws(() => estimateTraversalSeconds(NaN, "walk"));
-});
+  const rooms = [
+    {
+      code: "BS3",
+      name: "Bilik Seminar 3",
+      name_ms: "Bilik Seminar 3",
+      graph_node_id: "n-b2-bs3",
+    },
+  ];
 
-for (const options of [
-  { walkingSpeedMetersPerSecond: 0 },
-  { walkingSpeedMetersPerSecond: -1 },
-  { walkingSpeedMetersPerSecond: Infinity },
-  { walkingSpeedMetersPerSecond: NaN },
-  { stairsPenaltySeconds: -1 },
-  { liftPenaltySeconds: -1 },
-]) {
-  test(`rejects invalid routing configuration: ${JSON.stringify(options)}`, () => {
-    assert.throws(() => createRoutePlanner(data([], []), options));
-  });
+  return { floors, nodes, edges, rooms };
 }
 
-test("validates graph identifiers, geometry, distances, references, and connection types", () => {
-  const base = data([node("a"), node("b", 10)], [edge("a", "b", 10)]);
-  const malformed = [
-    { ...base, nodes: [node("a"), node("a")] },
-    { ...base, floors: [floors[0], floors[0]] },
-    {
-      ...base,
-      floors: [floors[0], { ...floors[0], id: "duplicate-location" }],
-    },
-    { ...base, nodes: [node(" ")] },
-    { ...base, nodes: [node("a", NaN)] },
-    { ...base, nodes: [node("a", 0, Infinity)] },
-    { ...base, nodes: [node("a", 0, 0, { floorId: "missing" })] },
-    { ...base, nodes: [node("a", 0, 0, { kind: "teleport" })] },
-    { ...base, edges: [edge("a", "missing", 10)] },
-    { ...base, edges: [edge("a", "b", -1)] },
-    { ...base, edges: [edge("a", "b", Infinity)] },
-    { ...base, edges: [edge("a", "a", 0)] },
-    { ...base, edges: [edge("a", "b", 10), edge("a", "b", 20)] },
-    { ...base, edges: [edge("a", "b", 10), edge("b", "a", 20)] },
-    { ...base, nodes: [node("a"), node("b", 0, 0, { floorId: "a2" })] },
-    {
-      ...base,
-      nodes: [
-        node("a", 0, 0, { kind: "stairs" }),
-        node("b", 0, 0, { floorId: "a2", kind: "lift" }),
-      ],
-    },
-    {
-      ...base,
-      nodes: [
-        node("a", 0, 0, { kind: "stairs" }),
-        node("b", 0, 0, { floorId: "b3", kind: "stairs" }),
-      ],
-    },
-  ];
-  for (const input of malformed)
-    assert.throws(() => buildNavigationGraph(input));
+test("computes multi-floor cross-block route via bridge with walking time and landmark steps", () => {
+  const data = buildMockCampusGraph();
+  const result = computeRoute(data, "n-a0-ent", "n-b2-bs3");
+
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+
+  const { route } = result;
+  assert.equal(route.nodeIds[0], "n-a0-ent");
+  assert.equal(route.nodeIds[route.nodeIds.length - 1], "n-b2-bs3");
+  assert.equal(route.usesStairs, true);
+  assert.equal(route.usesLift, true);
+  assert.equal(route.crossesBridge, true);
+  assert.equal(route.segments.length, 4);
+  assert.deepEqual(
+    route.floorsTraversed.map((floor) => `${floor.block}:${floor.level}`),
+    ["Blok A:0", "Blok A:2", "Blok B:3", "Blok B:2"],
+  );
+
+  // Distance: 12 + 6 + 15 + 15 + 20 + 12 + 4 + 12 = 96m
+  assert.equal(route.totalDistanceMeters, 96);
+  const expectedSeconds = Math.round(
+    96 / WALKING_SPEED_MPS +
+      STAIRS_PENALTY_SECONDS +
+      BRIDGE_PENALTY_SECONDS +
+      LIFT_PENALTY_SECONDS,
+  );
+  assert.equal(route.estimatedSeconds, expectedSeconds);
+
+  // Check landmark-enriched directions
+  assert.ok(route.steps.some((step) => step.kind === "stairs"));
+  assert.ok(
+    route.steps.some(
+      (step) =>
+        step.kind === "bridge" &&
+        step.instruction.includes("LINK-A-TO-B") &&
+        step.instruction.includes("Blok B"),
+    ),
+  );
+  assert.ok(
+    route.steps.some(
+      (step) =>
+        step.kind === "walk" && step.instruction.includes("passing MM1"),
+    ),
+  );
+  assert.ok(
+    route.steps[route.steps.length - 1]?.instruction.includes(
+      "BS3 (Bilik Seminar 3)",
+    ),
+  );
 });
 
-test("rejects overflowing route costs and incomplete direction input", () => {
-  const input = data(
-    [node("a"), node("b")],
-    [edge("a", "b", Number.MAX_VALUE)],
-  );
-  assert.throws(
-    () =>
-      createRoutePlanner(input, {
-        walkingSpeedMetersPerSecond: Number.MIN_VALUE,
-      }),
-    /numeric range/,
-  );
-  assert.throws(() => generateDirections([], []), /ordered route/);
+test("avoids stairs and routes via lift when accessibleOnly is enabled", () => {
+  const data = buildMockCampusGraph();
+  const result = computeRoute(data, "n-a0-ent", "n-b2-bs3", {
+    accessibleOnly: true,
+  });
+
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+
+  assert.equal(result.route.usesStairs, false);
+  assert.equal(result.route.usesLift, true);
+  assert.equal(result.route.nodeIds.includes("n-a0-stairs"), false);
+  assert.equal(result.route.nodeIds.includes("n-a0-lift"), true);
 });
 
-test("a planner retains its snapshot when the caller changes input data", () => {
-  const input = data([node("a"), node("b", 10)], [edge("a", "b", 10)]);
-  const planner = createRoutePlanner(input);
-  input.edges[0].distanceMeters = 999;
-  input.nodes[1].x = 999;
-  assert.equal(getRoute(planner, "a", "b").totalDistanceMeters, 10);
-  assert.equal(getRoute(planner, "a", "b").segments[0].points[1].x, 10);
+test("handles same start and destination node cleanly", () => {
+  const data = buildMockCampusGraph();
+  const result = computeRoute(data, "n-b2-bs3", "n-b2-bs3");
+
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+
+  assert.equal(result.route.totalDistanceMeters, 0);
+  assert.equal(result.route.estimatedSeconds, 0);
+  assert.equal(result.route.estimatedLabel, "0 min");
+  assert.equal(result.route.steps.length, 1);
+  assert.equal(result.route.steps[0]?.kind, "arrive");
 });
 
-test("weighted paths match an independent all-pairs shortest-path calculation", () => {
-  const nodes = Array.from({ length: 8 }, (_, index) =>
-    node(`n${index}`, index * 1000),
-  );
-  const edges = [];
-  const expected = nodes.map((_, row) =>
-    nodes.map((_, column) => (row === column ? 0 : Infinity)),
-  );
-  for (let from = 0; from < nodes.length; from += 1) {
-    for (let to = 0; to < nodes.length; to += 1) {
-      if (from === to || (from * 7 + to * 3) % 4 === 0) continue;
-      const weight = (from * 11 + to * 7) % 19;
-      edges.push(edge(`n${from}`, `n${to}`, weight, { bidirectional: false }));
-      expected[from][to] = weight;
-    }
+test("returns typed errors for missing nodes and unreachable destinations", () => {
+  const data = buildMockCampusGraph();
+
+  const missingStart = computeRoute(data, "does-not-exist", "n-b2-bs3");
+  assert.equal(missingStart.ok, false);
+  if (!missingStart.ok) {
+    assert.equal(missingStart.reason, "missing_start");
   }
-  for (let via = 0; via < nodes.length; via += 1) {
-    for (let from = 0; from < nodes.length; from += 1) {
-      for (let to = 0; to < nodes.length; to += 1) {
-        expected[from][to] = Math.min(
-          expected[from][to],
-          expected[from][via] + expected[via][to],
-        );
+
+  const missingDest = computeRoute(data, "n-a0-ent", "does-not-exist");
+  assert.equal(missingDest.ok, false);
+  if (!missingDest.ok) {
+    assert.equal(missingDest.reason, "missing_destination");
+  }
+
+  const unreachable = computeRoute(data, "n-a0-ent", "n-isolated");
+  assert.equal(unreachable.ok, false);
+  if (!unreachable.ok) {
+    assert.equal(unreachable.reason, "no_path");
+  }
+});
+
+test("formats walking times cleanly", () => {
+  assert.equal(formatWalkingTime(0), "0 min");
+  assert.equal(formatWalkingTime(25), "< 1 min");
+  assert.equal(formatWalkingTime(60), "1 min");
+  assert.equal(formatWalkingTime(125), "3 min");
+});
+
+test("parses QR checkpoint codes from URLs, relative paths, and raw codes", () => {
+  assert.equal(
+    parseQrStartCode("https://indoornavi.vercel.app/navigate?start=QR_BLOK_A_L0"),
+    "QR_BLOK_A_L0",
+  );
+  assert.equal(
+    parseQrStartCode("/navigate?start=QR_BRIDGE_A2&dest=BS3"),
+    "QR_BRIDGE_A2",
+  );
+  assert.equal(parseQrStartCode("  QR-LIFT-B2  "), "QR-LIFT-B2");
+
+  // Rejects invalid / unsafe payloads
+  assert.equal(parseQrStartCode(""), null);
+  assert.equal(parseQrStartCode("javascript:alert(1)"), null);
+  assert.equal(parseQrStartCode("https://example.com/navigate"), null);
+  assert.equal(parseQrStartCode("bad code with spaces!"), null);
+});
+
+test("builds clean /navigate hrefs", () => {
+  assert.equal(buildNavigateHref({}), "/navigate");
+  assert.equal(
+    buildNavigateHref({ dest: "BS3" }),
+    "/navigate?dest=BS3",
+  );
+  assert.equal(
+    buildNavigateHref({ start: "QR_BLOK_A_L0", dest: "BS3" }),
+    "/navigate?start=QR_BLOK_A_L0&dest=BS3",
+  );
+});
+
+test("full FCSIT 6-floor graph reaches all 45 confirmed rooms and verifies SVGs", () => {
+  const fixturePath = path.resolve(
+    process.cwd(),
+    "tests",
+    "fixtures",
+    "fsktm-graph.json",
+  );
+  const fixture = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+
+  assert.equal(fixture.floors.length, 6);
+  assert.equal(fixture.roomBindings.length, 45);
+  assert.ok(fixture.checkpoints.length >= 6);
+
+  // Verify every floor SVG file exists and contains all room polygon IDs for that floor
+  const svgContents = new Map();
+  for (const floor of fixture.floors) {
+    const absSvg = path.resolve(
+      process.cwd(),
+      "public",
+      floor.svg_path.replace(/^\//, ""),
+    );
+    assert.ok(fs.existsSync(absSvg), `Missing floor SVG: ${absSvg}`);
+    svgContents.set(floor.id, fs.readFileSync(absSvg, "utf8"));
+  }
+
+  const nodesById = new Map(fixture.nodes.map((n) => [n.id, n]));
+  const rooms = fixture.roomBindings.map((rb) => ({
+    code: rb.code,
+    name: rb.code,
+    name_ms: rb.code,
+    graph_node_id: rb.graph_node_id,
+  }));
+
+  const graphData = {
+    floors: fixture.floors,
+    nodes: fixture.nodes,
+    edges: fixture.edges,
+    rooms,
+  };
+
+  const kk8Checkpoint = fixture.checkpoints.find(
+    (cp) => cp.code === "QR_BLOK_B_KK8",
+  );
+  assert.ok(kk8Checkpoint, "Expected QR_BLOK_B_KK8 checkpoint");
+
+  for (const binding of fixture.roomBindings) {
+    const node = nodesById.get(binding.graph_node_id);
+    assert.ok(node, `Missing graph node for ${binding.code}`);
+    const floorSvg = svgContents.get(node.floor_id);
+    assert.ok(
+      floorSvg && floorSvg.includes(`id="${binding.svg_element_id}"`),
+      `SVG for ${binding.code} missing id="${binding.svg_element_id}"`,
+    );
+
+    const routeRes = computeRoute(
+      graphData,
+      kk8Checkpoint.node_id,
+      binding.graph_node_id,
+    );
+    assert.equal(
+      routeRes.ok,
+      true,
+      `Expected route from KK8 entrance to ${binding.code}`,
+    );
+    if (routeRes.ok) {
+      for (const step of routeRes.route.steps) {
+        assert.ok(step.floorId, "Step missing floorId");
+        assert.ok(Number.isFinite(step.x) && Number.isFinite(step.y));
       }
     }
   }
-  const planner = createRoutePlanner(data(nodes, edges));
-  for (let from = 0; from < nodes.length; from += 1) {
-    for (let to = 0; to < nodes.length; to += 1) {
-      const result = planner.findRoute(`n${from}`, `n${to}`);
-      if (expected[from][to] === Infinity)
-        assert.equal(result.error.code, "no_route");
-      else {
-        assert.equal(result.ok, true);
-        assert.equal(result.route.totalDistanceMeters, expected[from][to]);
-      }
-    }
+
+  // Step-free route from KK8 Bus Stop (Blok B L0) to MM1 (Blok A L2) uses Lift B + Upper Bridge
+  const mm1 = fixture.roomBindings.find((r) => r.code === "MM1");
+  assert.ok(mm1);
+  const stepFreeMm1 = computeRoute(
+    graphData,
+    kk8Checkpoint.node_id,
+    mm1.graph_node_id,
+    { accessibleOnly: true },
+  );
+  assert.equal(stepFreeMm1.ok, true);
+  if (stepFreeMm1.ok) {
+    assert.equal(stepFreeMm1.route.usesStairs, false);
+    assert.equal(stepFreeMm1.route.usesLift, true);
+    assert.equal(stepFreeMm1.route.crossesBridge, true);
+  }
+
+  // MM1 -> BK1 goes straight down Blok A Main Staircase in normal mode, and has no step-free path (ground link has steps)
+  const bk1 = fixture.roomBindings.find((r) => r.code === "BK1");
+  assert.ok(bk1);
+  const directMm1Bk1 = computeRoute(
+    graphData,
+    mm1.graph_node_id,
+    bk1.graph_node_id,
+    { accessibleOnly: false },
+  );
+  assert.equal(directMm1Bk1.ok, true);
+  if (directMm1Bk1.ok) {
+    assert.equal(directMm1Bk1.route.usesStairs, true);
+    assert.equal(directMm1Bk1.route.crossesBridge, false);
+    assert.ok(directMm1Bk1.route.totalDistanceMeters < 50);
+  }
+
+  const stepFreeMm1Bk1 = computeRoute(
+    graphData,
+    mm1.graph_node_id,
+    bk1.graph_node_id,
+    { accessibleOnly: true },
+  );
+  assert.equal(stepFreeMm1Bk1.ok, false);
+
+  // Blok A Aras Tiga (BK2) has no lift access so step-free mode returns no_path
+  const bk2 = fixture.roomBindings.find((r) => r.code === "BK2");
+  assert.ok(bk2);
+  const stepFreeBk2 = computeRoute(
+    graphData,
+    kk8Checkpoint.node_id,
+    bk2.graph_node_id,
+    { accessibleOnly: true },
+  );
+  assert.equal(stepFreeBk2.ok, false);
+
+  // Ranked faculty entrances return fastest entrance first
+  const stroustrup1 = fixture.roomBindings.find(
+    (r) => r.code === "STROUSTRUP-1",
+  );
+  assert.ok(stroustrup1);
+  const ranked = rankFacultyEntrances(graphData, stroustrup1.graph_node_id);
+  assert.ok(ranked.length >= 5);
+  for (let i = 1; i < ranked.length; i += 1) {
+    assert.ok(ranked[i - 1].estimatedSeconds <= ranked[i].estimatedSeconds);
   }
 });

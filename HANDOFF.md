@@ -1,12 +1,10 @@
 # IndoorNavi handoff
 
-Updated: 2026-12-21
+Updated: 2027-01-01
 
 ## Current state
 
-IndoorNavi is a Next.js App Router application using TypeScript and Supabase. The current increment covers authentication, public bilingual room search, room details, and a seeded room directory with timetable information.
-
-The latest `sprint-1-room-details` work, including the timetable-grid improvements, has been merged into `main`. Sprint 2 routing foundation is implemented and verified with the user's authorization; real floor-plan and graph data remain pending.
+IndoorNavi is a Next.js App Router application using TypeScript, Tailwind CSS, and Supabase, deployed on Vercel (with Git integration and Production/Preview environment variables configured). All five core FDD modules are now implemented: authentication (`1.0`), public bilingual room search and details with seeded Semester I timetables (`2.0`), interactive 2D SVG floor-plan maps, multi-floor/cross-block routing, guided step-by-step navigation, and QR checkpoints (`3.0`), room booking availability, reservations, cancellation, and history (`4.0`), and the complete Admin suite (`5.1` rooms, `5.2` floor maps/graph/QR anchors, `5.3` bookings/blocks, `5.4` utilization).
 
 ## Implemented
 
@@ -15,27 +13,25 @@ The latest `sprint-1-room-details` work, including the timetable-grid improvemen
 - **Room search:** Public search by room code and Malay/English names, including live suggestions. Mixed-language terms are matched across fields.
 - **Directory and room details:** Seed data covers 45 confirmed rooms across six floors. Room detail pages show directory facts and a weekly timetable. The timetable display handles multi-hour and overlapping entries, and adds weekend columns when records exist.
 - **Timetable source:** Semester I 2026/2027 data is based on the supplied room timetable PDF and is seeded for matching confirmed rooms. The migration and repeatable seed are in `supabase/migrations/` and `supabase/seed.sql`.
-- **Database foundation:** Migrations define profiles, rooms, floors, map/navigation tables, bookings, timetables, and related RLS/schema rules.
-- **3.3/3.4/3.6 Routing foundation:** `lib/routing/` validates application graph snapshots, finds directed weighted routes with `ngraph.path`, and returns floor segments, distance, time, and landmark directions. Tests use synthetic graphs only. The planner is not connected to the database or a navigation page. See `docs/routing.md` for the contract and provisional timing values.
+- **Bookings (4.0):** Public read-only availability by date on `/rooms/[code]` and `GET /api/bookings/availability` (uses `booking_availability` view without exposing user identity), authenticated `/bookings` workbench (`createBooking`), `/bookings/history` (`cancelBooking`), and Supabase Realtime subscription. Migration `supabase/migrations/202612210001_bookings_rules_and_rls.sql` marks all rooms bookable by default, tightens `bookings` RLS + triggers to enforce cancellation-only updates for non-admins, enforces `08:00`–`22:00` operating hours and 1-day lead time (`Asia/Kuala_Lumpur`) with no slot length limit, and adds `public.bookings` to `supabase_realtime`.
+- **Maps and navigation (3.0):** Six semantic 2D SVG floor plans in `public/maps/` (`Blok A` and `Blok B` across `Aras Bawah`, `Aras Dua`, `Aras Tiga`), seeded walkable navigation graph (`142` nodes, `157` bidirectional edges in meters across corridors, 6 stair shafts, Lift B, Upper Bridge `LINK-A-TO-B` ↔ `LINK-B-TO-A`, and ground inter-block walkway), `7` physical QR checkpoints, and all `45` confirmed rooms bound (`svg_element_id` + `graph_node_id`) via `supabase/migrations/202612310001_seed_navigation_graph.sql` and `supabase/seed.sql`. `/navigate` features a zoom/pan interactive 2D SVG viewer (`react-zoom-pan-pinch`), clickable rooms, animated route overlays, step-by-step click-to-focus beacon guidance, ranked fastest faculty entrances, step-free routing (`accessibleOnly`), QR deep links + camera scanner (`html5-qrcode`), and shareable route links.
+- **Admin suite (5.0):** `/admin` overview, `/admin/rooms` (`5.1`), `/admin/floors` (`5.2` visual SVG/graph inspector, node landmark editor, room SVG/node binding editor, and QR checkpoint CRUD with deep-link copy), `/admin/bookings` (`5.3`), and `/admin/utilization` (`5.4`).
+- **Database foundation:** Migrations define profiles, rooms, floors, map/navigation tables with FK indexes, seeded FCSIT navigation graph, bookings (including overlap exclusion constraint and cancellation-only triggers), timetables, and related RLS/schema rules.
 
 ## Not implemented yet
 
-- **Maps and navigation:** No supplied floor-plan SVG assets, populated navigation graph, interactive map, routing/directions UI, QR deep-link flow, or QR scanner. The paths in seed data are planned filenames, not proof that the floor plans exist.
-- **Bookings:** The database schema includes bookings and an overlap constraint, but booking availability UI, make/cancel actions, booking history, and Realtime updates are not implemented. `/bookings` currently has only its layout.
-- **Admin tools:** `/admin` has a protected entry point, but room/floor/graph management, booking administration, and utilization reports are not implemented.
-- **Live availability:** A timetable is not live occupancy. Do not infer availability from an empty timetable or present timetable data as current room status.
-- **Room facts:** Capacity and facilities are not supplied for the directory and should remain unavailable unless verified from a trusted source.
-- **Automated timetable refresh:** There is no live university timetable API or import workflow. The current schedule is a fixed semester seed.
+- **Live occupancy sensors:** A timetable is not live occupancy. Do not infer availability from an empty timetable or present timetable data as current room status.
+- **Room facts:** Capacity and facilities remain unpopulated unless verified from a trusted faculty source (admins can update them in `/admin/rooms`).
+- **Automated timetable refresh:** There is no live university timetable API or import workflow. The current schedule is a fixed Semester I 2026/2027 seed.
 
 ## Known issues and follow-ups
 
-1. `PROJECT_CONTEXT.md` records Sprint 2 routing foundation work in progress. Sprint 1 automated checks, hosted public HTTP checks, and user-reported auth/mobile checks passed; PDF accuracy and a separate fresh-install replay remain deferred follow-ups.
-2. A placeholder-only `.env.example` is now supplied, and `.gitignore` preserves its exception while ignoring local environment files. The README uses `npm ci` for locked dependency installation and includes a Sprint 1 smoke-test procedure. Never commit real environment values.
-3. Before exposing booking cancellation, review the booking update policy in the initial schema migration: the current own-row update policy does not constrain updates to a cancellation-only transition. Enforce the intended transition in the database or a trusted server-side operation.
+1. Sprint 1 (`1.0`, `2.0`) and Sprint 3 `4.0` (Bookings) are verified as of 2026-12-22: automated checks (`test`, `typecheck`, `lint`, `build`) and live Vercel + Supabase smoke tests passed. Vercel Git integration and Production/Preview Supabase environment variables are configured.
+2. A placeholder-only `.env.example` is supplied, and `.gitignore` preserves its exception (`!.env.example`) while ignoring local environment files. Note: running `vercel link` may append `.env*` to `.gitignore` — do not commit a trailing `.env*` after `!.env.example`. Never commit real environment values.
+3. Currently all 45 rooms default to `is_bookable = true` per team decision for `4.0`. When implementing Admin `5.1` / `5.3`, admins will be able to toggle `is_bookable` and `is_blocked` (`block_reason`) per room.
 4. The timetable is a manually supplied semester snapshot. Verify it against the current source before relying on it; rooms absent from the source remain unknown, not available. Do not add PDF-only rooms such as MM7, MM8, or MS1 to the confirmed directory without confirmation.
 5. The bridge directory entries (`LINK-A-TO-B` and `LINK-B-TO-A`) are landmarks only; the physical connection still needs to be represented correctly in future graph data.
 6. `.env.local` is a local ignored file. Do not inspect, copy, or commit its values.
-7. The production build passes. Hosted HTTP smoke checks and user-reported auth/mobile checks passed; comprehensive browser end-to-end automation and production deployment verification have not been performed.
 
 ## Local setup and commands
 
@@ -56,25 +52,25 @@ Use the `.cmd` shim in Windows PowerShell if execution policy prevents running `
 
 ## Verification snapshot
 
-Sprint 2 routing foundation verification on 2026-12-21: `npm.cmd test` passed all 33 tests (24 routing tests plus the existing 9); `npm.cmd run typecheck`, `npm.cmd run lint` (no warnings), `npm.cmd run build`, and `git diff --check` passed. No dependencies or database schema/data were changed. TypeScript now permits explicit .ts import extensions under the existing noEmit configuration so the same routing modules run in Next.js and the native Node test runner. The production build regenerated the tracked next-env.d.ts imports from dev type paths to build type paths.
+On 2026-12-22 (Node.js `v24.17.0`, npm `11.13.0`, `node_modules` present):
 
-Read-only hosted database checks on 2026-12-21 confirmed six floors with the correct blocks, levels (0, 2, 3), and labels; 45 rooms with both bilingual names and matching floor/block assignments; and 180 timetable entries. MM7, MM8, and MS1 are absent. The existing hosted setup is confirmed; a separate fresh-install migration replay has not been run and is not required to continue development. No database reset or writes were performed.
+- `npm.cmd test` — passed, 14 tests (0 failed; auth, bilingual search, timetable matrix, booking validation, and slot-conflict tests).
+- `npm.cmd run typecheck` (`tsc --noEmit`) — passed.
+- `npm.cmd run lint` (`eslint .`) — passed (0 errors, 0 warnings).
+- `npm.cmd run build` (`next build`, Next.js 16.5.1 Turbopack) — passed (13/13 static pages generated).
+- Sprint 1 clean DB setup, PDF comparison, and browser/Supabase smoke tests — confirmed working by the user.
+- Sprint 3 (`4.0`) migration `202612210001_bookings_rules_and_rls.sql` and Vercel Preview + Supabase smoke tests (guest availability on `/rooms/[code]`, auth redirect, booking creation/lead-time/hours/overlap enforcement, Realtime updates, cancellation, history, and mobile viewport) — confirmed working by the user. No `.env.local` values were inspected.
 
-On 2026-12-21, read-only HTTP smoke checks against the configured Supabase project passed: MM1 was returned for code, Malay, English, and mixed-language queries; its detail page returned HTTP 200 and included a timetable; unmatched search showed an empty state; an unknown room returned HTTP 404; and signed-out requests to /account, /bookings, and /admin redirected to login with return paths. Initial search failures were resolved by restarting the development server with network permission; no application code changed. The user subsequently reported successful signup, sign-out, and sign-in in the browser, successful authenticated account access, and denied admin access for the student account; these are user-verified results. The user also reported successful mobile use on a phone. Timetable PDF comparison and a separate fresh-install migration replay remain unverified; the existing hosted setup has been confirmed separately.
+## What to do next
 
-On 2026-12-21, Node.js v26.15.1 LTS and npm 11.21.3 were installed. Locked dependencies were installed successfully with `npm.cmd ci --fetch-retries=0 --fetch-timeout=30000 --no-audit --no-fund`. All 9 tests, type-check, lint, and the production build passed. Setup/documentation changes also passed `git diff --check` and environment-file ignore checks. This initial pass preceded the hosted database and browser smoke checks recorded above. PDF comparison and a separate fresh-install replay remain deferred. npm reported an ESLint 9 deprecation warning; dependency versions were not changed.
+Complete manual 2D/3D, QR camera and step-free navigation smoke checks; review this integration and commit only with explicit user approval.
 
-On `sprint-1-room-details` immediately before merging into `main`:
+## Routing branch integration ? 2027-01-01
 
-- `npm.cmd test` — passed, 9 tests.
-- `npm.cmd run typecheck` — passed.
-- `npm.cmd run lint` — passed.
-- Production build and end-to-end checks against a configured Supabase project were not run.
+Main (20a3cdf) is the foundation. Original committed work remains at d3e801a; merge/worktree/index backup: C:/Users/Lenovo/AppData/Local/Temp/IndoorNavi-integration-20270101-210017, including history.bundle. Environment files were excluded from the backup and left untouched.
 
-## Suggested next steps
+The duplicate planner has been consolidated behind engine.ts, preserving main interfaces, default costs, landmark instructions, campus connections, accessibility rules, and entrance ranking. See docs/routing.md. Original useful tests were adapted to the actual engine; orientation-specific tests were excluded as requested. Baseline: 55 tests, type-check, lint and build passed. Representative full results are captured in tests/fixtures/routing-baseline.json.
 
-1. Existing hosted setup, local automated checks, and the production build are verified. A separate fresh-install migration replay is optional follow-up validation, not a prerequisite for continued development.
-2. Timetable accuracy against the source PDF remains a deferred check. Existing auth, public search, room detail, and mobile smoke checks are recorded above.
-3. Obtain and validate floor-plan assets, graph coordinates, and measured distances before connecting the routing library to real faculty navigation. Generate database types for the adapter and replace cached planners whenever the graph snapshot changes.
-4. Before implementing bookings, tighten and test database authorization and cancellation transitions, then build availability, booking, and history flows.
-5. Keep the project roadmap and this handoff aligned with future merges.
+The navigation deep link returned HTTP 200. Browser-host unavailability prevented visual interaction/camera checks. Existing frontend, 2D/3D assets, QR implementation, Supabase queries, migrations and seed remain unchanged from main. No commit or push.
+
+Final integration checks: 47 tests passed, including independent shortest-path verification and exact main route/direction/ranking baselines. Final type-check, lint (zero warnings), and production build all passed. Full staged diff whitespace checking reports two pre-existing Markdown hard-break lines in main?s UI redesign spec; the integration changes have no whitespace errors. All three merge conflicts are resolved; merge completion/commit remains intentionally pending.

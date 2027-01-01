@@ -37,4 +37,4 @@ Record results in `HANDOFF.md`. Automated tests do not replace these database an
 
 ## Sprint 2 routing foundation
 
-The routing library implements weighted paths, directions, floor segments, and provisional walking-time estimates. It is tested using synthetic graphs; real floor-plan data and the navigation UI remain pending. See [the routing guide](docs/routing.md) for the input contract, configuration, and integration details.
+The application uses main?s interactive navigation UI and campus graph. Routing internals now support validated graph snapshots, configurable costs, reusable A* planning, and preserved landmark directions and accessibility behavior. See [the routing guide](docs/routing.md) for the input contract, configuration, and integration details.

@@ -1,76 +1,47 @@
-# 3.0 Navigation: routing foundation
+# Routing integration
 
-The routing library finds routes over explicitly supplied graph data. It is not connected to Supabase or a navigation page yet. Test coordinates and distances are synthetic and are not suitable for guiding visitors around FCSIT.
+Updated: 2027-01-01
 
-## Input and planner lifetime
+The application continues to call engine.ts. Its existing snake_case data inputs, computeRoute/rankFacultyEntrances exports, result reasons, route fields, direction instructions, and formatting are preserved from main. No frontend files, map assets, database schemas, or seed data were changed by this refactor.
 
-`createRoutePlanner` in `lib/routing/route.ts` validates a graph snapshot with Zod and builds an `ngraph.graph` instance and reusable `ngraph.path` search. Reuse the planner for queries against the same snapshot; replace it when an administrator changes the graph. There is no global cache.
+## Modules
 
-The application input contract is `NavigationGraphData` in `types/domain.ts`:
+- engine.ts: public controller and compatibility exports.
+- domain.ts (types/): main's shared navigation contracts.
+- constants.ts: defaults of 1.2 m/s, 25 s stairs, 35 s lift, and 10 s bridge.
+- validation.ts and graph.ts: data diagnostics and directed graph construction.
+- route.ts: reusable snapshot planner and A* search.
+- heuristic.ts: approved consistent lower bound on main's geometric heuristic.
+- timing.ts: shared configuration, transition costs, and time formatting.
+- directions.ts: main's landmark/distance instructions and floor segments, without orientation calculations.
+- accessibility.ts: stairs and stepped ground-connection restrictions.
+- entrances.ts: existing entrance selection/ranking with one planner per ranking operation.
 
-- `floors`: ID, block, numeric level, and display name. Actual faculty data must retain levels 0, 2, and 3 and their confirmed labels.
-- `nodes`: ID, floor ID, x/y SVG coordinates, node kind, and optional landmark label. SVG x increases right; y increases down.
-- `edges`: ID, endpoint node IDs, measured `distanceMeters`, and optional `bidirectional` (defaults to true). A false value allows travel only from `fromNodeId` to `toNodeId`.
+## Configuration and reuse
 
-Invalid geometry, distances, IDs, references, duplicate connections, configuration, and unsupported floor connections throw when creating the planner. Two distinct edges can describe asymmetric travel only if both are one-way. Bidirectional edges must not be duplicated in reverse.
-
-This is an application contract, not a hand-written database row type. Future database integration should generate `types/database.ts` with the Supabase CLI and adapt the generated rows to this contract.
+Existing calls remain valid. Programmatic overrides use the optional configuration field:
 
 ```ts
-import { createRoutePlanner } from "./lib/routing/route.ts";
-
-// Demonstration only: no actual faculty coordinates or distances.
-const planner = createRoutePlanner({
-  floors: [
-    { id: "demo", block: "Synthetic block", level: 0, name: "Demo floor" },
-  ],
-  nodes: [
-    { id: "start", floorId: "demo", x: 0, y: 0, kind: "entrance" },
-    {
-      id: "end",
-      floorId: "demo",
-      x: 20,
-      y: 0,
-      kind: "room_door",
-      landmarkLabel: "Demo room",
-    },
-  ],
-  edges: [
-    {
-      id: "demo-edge",
-      fromNodeId: "start",
-      toNodeId: "end",
-      distanceMeters: 10,
-    },
-  ],
+computeRoute(data, start, destination, {
+  accessibleOnly: true,
+  configuration: { walkingSpeedMps: 1, liftPenaltySeconds: 40 },
 });
-
-const result = planner.findRoute("start", "end");
-if (result.ok) {
-  console.log(result.route.directions);
-} else {
-  console.log(result.error.code); // unknown_start | unknown_destination | no_route
-}
+const planner = createRoutePlanner(data, options);
+planner.findRoute(start, destination);
 ```
 
-## Connections, distance, and time
+The planner clones its input and configuration. Recreate it when node/edge data, availability (represented by added/removed connections), configuration, or accessibility restrictions change. There is no persistent cache. Entrance ranking creates one graph and reuses its A* search across candidate entrances. The frontend continues using its existing public calls.
 
-Within a floor, edges represent walking. Between floors in the same block, both endpoint nodes must be stairs or both must be lifts. Between blocks, both must be block connectors; the connection is a bridge even when floor levels differ. Connections are never inferred from floor numbers or directory landmarks. Verified faculty graph data must explicitly connect Blok A Aras Dua to Blok B Aras Tiga at the bridge endpoints.
+Search cost is distance plus transition seconds multiplied by speed; displayed seconds use the same distance and penalties divided by speed, rounded exactly as main. Accessibility restrictions block edges regardless of cost. Both the upper bridge and stepped ground-level walkway are legitimate connections; the latter remains blocked in step-free mode.
 
-Paths minimize estimated travel time: measured edge distance divided by walking speed, plus the relevant transition penalty. The search uses a zero heuristic (Dijkstra), since SVG coordinates are not necessarily metre-scaled or comparable between floors. Physical distance is always the sum of measured edge distances, without penalties.
+The A* heuristic retains the 0.04 geometric scale where safe. It is bounded by same-floor edge cost per coordinate unit and the cheapest outgoing floor transition. This makes zero-cost links and custom configurations safe without assuming coordinates are metres. This adjustment was explicitly approved by the user.
 
-Defaults in `lib/routing/constants.ts` are **provisional estimates**, not measured faculty travel times: speed 1.3 m/s, stairs overhead 20 seconds per inter-floor edge, and lift overhead 30 seconds per inter-floor edge. Bridges have no additional penalty. An edge directly spanning nonconsecutive level labels receives one transition penalty, not a penalty multiplied by the difference between labels. Override the settings when creating the planner and calibrate them before publishing walking estimates.
+## Validation
 
-## Output
+Development defaults to strict validation. Production defaults to tolerant validation: invalid individual edges are excluded and reported; ambiguous IDs/connections, invalid nodes/floors, malformed structures, or overflowing costs prevent routing with the existing no_path failure shape. No invalid distance becomes a zero-cost link. Tests can explicitly select validationMode. Logs contain validation diagnostics, not environment values or user records.
 
-A successful route includes start-to-destination node IDs, directed legs with distances and estimated seconds, total physical distance, estimated walking seconds, directions, and ordered floor segments. These are serializable objects; a start equal to the destination has zero distance and an arrival step.
+## Verification
 
-Each floor segment holds points for one consecutive visit to a floor. Re-entering a floor creates another segment. A renderer must not draw lines between different segments or compare coordinates across floors; a one-point segment is a marker rather than a path.
+The baseline passed 55 tests (both engines), type-check, lint, and build. After consolidation, tests exercise the application's engine only. Representative campus routes, full direction objects, and entrance rankings are compared with a captured main baseline. Independent shortest-path tests, accessibility, malformed input, configuration, directed/asymmetric links, zero cycles, overflow, and snapshot reuse are covered.
 
-Directions merge straight walks, preserve intermediate landmark stops, describe SVG-based left/right/U-turns, and announce floor and bridge transitions. Turns are not inferred across different floor coordinate frames. Timing and distance totals retain numeric precision; a future UI can round estimates for display.
-
-## Verification and remaining integration
-
-Run `npm.cmd test`, `npm.cmd run typecheck`, `npm.cmd run lint`, and `npm.cmd run build`. Routing tests cover weighted path correctness (including comparison with an independent all-pairs calculation), directed links, unreachable and identical endpoints, zero-distance cycles, floor re-entry, the unequal-level bridge pattern, transition penalties, turns, landmarks, malformed graph data, and time calculations.
-
-Remaining Sprint 2 work requires verified floor plans and graph measurements: database loading, SVG map UI, route overlays, start/destination selection, URL state, QR checkpoints, and timetable-to-navigation links. No faculty graph data is seeded by this increment.
+Browser automation was attempted but the browser host was unavailable. The navigation deep link returned HTTP 200; visual 2D/3D interaction and camera scanning remain manual regression checks. No commit or push was performed.

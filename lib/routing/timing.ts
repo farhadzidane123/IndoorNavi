@@ -1,38 +1,65 @@
-import { z } from "zod";
-import type { RoutingOptions, TraversalKind } from "../../types/domain.ts";
-import { DEFAULT_ROUTING_OPTIONS } from "./constants.ts";
-
-const routingOptionsSchema = z.strictObject({
-  walkingSpeedMetersPerSecond: z.number().finite().positive(),
-  stairsPenaltySeconds: z.number().finite().nonnegative(),
-  liftPenaltySeconds: z.number().finite().nonnegative(),
-});
-
-export function resolveRoutingOptions(
-  options: Partial<RoutingOptions> = {},
-): RoutingOptions {
-  return routingOptionsSchema.parse({ ...DEFAULT_ROUTING_OPTIONS, ...options });
+import type {
+  NavigationFloor,
+  NavigationNode,
+  RoutingConfiguration,
+} from "../../types/domain.ts";
+import { DEFAULT_ROUTING_CONFIGURATION } from "./constants.ts";
+export function resolveRoutingConfiguration(
+  overrides: Partial<RoutingConfiguration> = {},
+): RoutingConfiguration {
+  const config = { ...DEFAULT_ROUTING_CONFIGURATION, ...overrides };
+  for (const [key, value] of Object.entries(config)) {
+    if (
+      !Number.isFinite(value) ||
+      value < 0 ||
+      (key === "walkingSpeedMps" && value === 0)
+    )
+      throw new RangeError("Invalid routing parameter: " + key);
+  }
+  return config;
+}
+export function formatWalkingTime(totalSeconds: number): string {
+  const clamped = Math.max(0, Math.round(totalSeconds));
+  if (clamped === 0) {
+    return "0 min";
+  }
+  if (clamped < 60) {
+    return "< 1 min";
+  }
+  const minutes = Math.ceil(clamped / 60);
+  return `${minutes} min`;
 }
 
-export function estimateTraversalSeconds(
-  distanceMeters: number,
-  kind: TraversalKind,
-  options: RoutingOptions = DEFAULT_ROUTING_OPTIONS,
-): number {
-  if (!Number.isFinite(distanceMeters) || distanceMeters < 0) {
-    throw new RangeError("Traversal distance must be finite and nonnegative.");
+export function getTransitionPenaltySeconds(
+  fromNode: NavigationNode,
+  toNode: NavigationNode,
+  floorsById: Map<string, NavigationFloor>,
+  config: RoutingConfiguration = DEFAULT_ROUTING_CONFIGURATION,
+): { kind: "stairs" | "lift" | "bridge" | null; seconds: number } {
+  const fromFloor = floorsById.get(fromNode.floor_id);
+  const toFloor = floorsById.get(toNode.floor_id);
+
+  if (
+    fromFloor &&
+    toFloor &&
+    fromFloor.block !== toFloor.block &&
+    (fromNode.node_type === "block_connector" ||
+      toNode.node_type === "block_connector")
+  ) {
+    return { kind: "bridge", seconds: config.bridgePenaltySeconds };
   }
-  const settings = resolveRoutingOptions(options);
-  const penalty =
-    kind === "stairs"
-      ? settings.stairsPenaltySeconds
-      : kind === "lift"
-        ? settings.liftPenaltySeconds
-        : 0;
-  const seconds =
-    distanceMeters / settings.walkingSpeedMetersPerSecond + penalty;
-  if (!Number.isFinite(seconds)) {
-    throw new RangeError("Traversal time exceeds the supported numeric range.");
+
+  if (fromNode.floor_id !== toNode.floor_id) {
+    if (fromNode.node_type === "lift" || toNode.node_type === "lift") {
+      return { kind: "lift", seconds: config.liftPenaltySeconds };
+    }
+    if (fromNode.node_type === "stairs" || toNode.node_type === "stairs") {
+      return { kind: "stairs", seconds: config.stairsPenaltySeconds };
+    }
+    if (fromFloor && toFloor && fromFloor.block !== toFloor.block) {
+      return { kind: "bridge", seconds: config.bridgePenaltySeconds };
+    }
   }
-  return seconds;
+
+  return { kind: null, seconds: 0 };
 }

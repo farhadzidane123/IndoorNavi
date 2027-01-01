@@ -1,0 +1,1657 @@
+{
+  "cases": [
+    {
+      "start": "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+      "destination": "f1afa4bd-e09b-4a8c-abb0-4a65e6f98182",
+      "accessibleOnly": false,
+      "result": {
+        "ok": true,
+        "route": {
+          "nodeIds": [
+            "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+            "008750cd-f63b-472d-acd8-5d9289e0b570",
+            "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+            "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+            "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+            "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+            "0581c944-b098-48fb-ab75-0301dd99735a",
+            "195a1b0d-5423-46ff-a4d8-a562b8fc8674",
+            "ff3f5887-cb53-444f-aa0b-885b8d3388e1",
+            "cb01b8fe-474b-4e5e-aa0e-412983c065bb",
+            "a817d4bf-7d90-4ea4-a7a1-68fbc75544c6",
+            "ec9b8aaf-f9b6-4296-a063-43d351d21cb4",
+            "089ed092-ea08-4b75-a0ba-2dc7300eae91",
+            "8e082090-1f46-4779-a1d9-acb72ee27617",
+            "9d768fee-3914-4167-aabd-4ff934d30cd1",
+            "c8d936f7-10fb-4af8-aa6c-056d37e1a7e7",
+            "60792b2a-65cd-4136-a589-da4f81138252",
+            "7d41a262-8e89-4e4e-acbe-779addae8e68",
+            "a15f7a02-2d73-4201-a268-d22e58c2e671",
+            "f1afa4bd-e09b-4a8c-abb0-4a65e6f98182"
+          ],
+          "segments": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "floorName": "Aras Bawah",
+              "nodeIds": [
+                "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+                "008750cd-f63b-472d-acd8-5d9289e0b570",
+                "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+                "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+                "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+                "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+                "0581c944-b098-48fb-ab75-0301dd99735a"
+              ],
+              "points": [
+                {
+                  "x": 439,
+                  "y": 89
+                },
+                {
+                  "x": 439,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 244
+                },
+                {
+                  "x": 389,
+                  "y": 389
+                },
+                {
+                  "x": 389,
+                  "y": 434
+                },
+                {
+                  "x": 439,
+                  "y": 424
+                }
+              ]
+            },
+            {
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "block": "Blok B",
+              "level": 3,
+              "floorName": "Aras Tiga",
+              "nodeIds": [
+                "195a1b0d-5423-46ff-a4d8-a562b8fc8674",
+                "ff3f5887-cb53-444f-aa0b-885b8d3388e1",
+                "cb01b8fe-474b-4e5e-aa0e-412983c065bb",
+                "a817d4bf-7d90-4ea4-a7a1-68fbc75544c6",
+                "ec9b8aaf-f9b6-4296-a063-43d351d21cb4",
+                "089ed092-ea08-4b75-a0ba-2dc7300eae91",
+                "8e082090-1f46-4779-a1d9-acb72ee27617"
+              ],
+              "points": [
+                {
+                  "x": 214,
+                  "y": 544
+                },
+                {
+                  "x": 214,
+                  "y": 484
+                },
+                {
+                  "x": 324,
+                  "y": 484
+                },
+                {
+                  "x": 524,
+                  "y": 484
+                },
+                {
+                  "x": 674,
+                  "y": 484
+                },
+                {
+                  "x": 674,
+                  "y": 405
+                },
+                {
+                  "x": 674,
+                  "y": 350
+                }
+              ]
+            },
+            {
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "block": "Blok A",
+              "level": 2,
+              "floorName": "Aras Dua",
+              "nodeIds": [
+                "9d768fee-3914-4167-aabd-4ff934d30cd1",
+                "c8d936f7-10fb-4af8-aa6c-056d37e1a7e7",
+                "60792b2a-65cd-4136-a589-da4f81138252",
+                "7d41a262-8e89-4e4e-acbe-779addae8e68",
+                "a15f7a02-2d73-4201-a268-d22e58c2e671",
+                "f1afa4bd-e09b-4a8c-abb0-4a65e6f98182"
+              ],
+              "points": [
+                {
+                  "x": 131,
+                  "y": 355
+                },
+                {
+                  "x": 251,
+                  "y": 355
+                },
+                {
+                  "x": 311,
+                  "y": 338
+                },
+                {
+                  "x": 431,
+                  "y": 338
+                },
+                {
+                  "x": 556,
+                  "y": 338
+                },
+                {
+                  "x": 611.8,
+                  "y": 292
+                }
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "id": "step-start",
+              "kind": "start",
+              "instruction": "Start at Entrance from KK8 Bus Stop (Blok B, Aras Bawah).",
+              "shortLabel": "Start · Entrance from KK8 Bus Stop",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 89,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 0,
+              "landmark": "Entrance from KK8 Bus Stop"
+            },
+            {
+              "id": "step-walk-6",
+              "kind": "walk",
+              "instruction": "Walk toward Lift B passing AI4U Concourse, Blok B Central Concourse, DK1 & Lift Lobby, Lift B (~19 m).",
+              "shortLabel": "Walk to Lift B (19 m)",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 424,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 19,
+              "landmark": "Lift B"
+            },
+            {
+              "id": "step-lift-6",
+              "kind": "lift",
+              "instruction": "Take Lift B up to Aras Tiga (Blok B).",
+              "shortLabel": "Lift up → Aras Tiga",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 424,
+              "toFloorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "toBlock": "Blok B",
+              "toFloorName": "Aras Tiga",
+              "block": "Blok B",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 8,
+              "landmark": "Lift B"
+            },
+            {
+              "id": "step-walk-13",
+              "kind": "walk",
+              "instruction": "Walk toward LINK-B-TO-A (LINK-B-TO-A) passing Lift B Lobby, Stroustrup 1 Junction, Blok B East Staircase, Upper Inter-Block Bridge (LINK-B-TO-A) (~27 m).",
+              "shortLabel": "Walk to LINK-B-TO-A (LINK-B-TO-A) (27 m)",
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "x": 674,
+              "y": 350,
+              "block": "Blok B",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 27,
+              "landmark": "LINK-B-TO-A (LINK-B-TO-A)"
+            },
+            {
+              "id": "step-bridge-13",
+              "kind": "bridge",
+              "instruction": "Cross Upper Inter-Block Bridge (LINK-B-TO-A) from Blok B (Aras Tiga) to Blok A (Aras Dua).",
+              "shortLabel": "Cross bridge → Blok A · Aras Dua",
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "x": 674,
+              "y": 350,
+              "toFloorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "toBlock": "Blok A",
+              "toFloorName": "Aras Dua",
+              "block": "Blok A",
+              "floorName": "Aras Dua",
+              "distanceMeters": 20,
+              "landmark": "Upper Inter-Block Bridge (LINK-B-TO-A)"
+            },
+            {
+              "id": "step-walk-20",
+              "kind": "walk",
+              "instruction": "Walk toward MM1 (MM1) passing Bridge Landing (Blok A Aras Dua), CCNA Junction, Micro Labs Corridor, MM1 Junction (~21 m).",
+              "shortLabel": "Walk to MM1 (MM1) (21 m)",
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "x": 611.8,
+              "y": 292,
+              "block": "Blok A",
+              "floorName": "Aras Dua",
+              "distanceMeters": 21,
+              "landmark": "MM1 (MM1)"
+            },
+            {
+              "id": "step-arrive",
+              "kind": "arrive",
+              "instruction": "Arrive at MM1 (MM1) (Blok A, Aras Dua).",
+              "shortLabel": "Arrive · MM1 (MM1)",
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "x": 611.8,
+              "y": 292,
+              "block": "Blok A",
+              "floorName": "Aras Dua",
+              "distanceMeters": 0,
+              "landmark": "MM1 (MM1)"
+            }
+          ],
+          "totalDistanceMeters": 95,
+          "estimatedSeconds": 124,
+          "estimatedLabel": "3 min",
+          "floorChanges": 1,
+          "floorsTraversed": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "name": "Aras Bawah"
+            },
+            {
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "block": "Blok B",
+              "level": 3,
+              "name": "Aras Tiga"
+            },
+            {
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "block": "Blok A",
+              "level": 2,
+              "name": "Aras Dua"
+            }
+          ],
+          "usesStairs": false,
+          "usesLift": true,
+          "crossesBridge": true
+        }
+      }
+    },
+    {
+      "start": "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+      "destination": "f1afa4bd-e09b-4a8c-abb0-4a65e6f98182",
+      "accessibleOnly": true,
+      "result": {
+        "ok": true,
+        "route": {
+          "nodeIds": [
+            "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+            "008750cd-f63b-472d-acd8-5d9289e0b570",
+            "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+            "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+            "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+            "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+            "0581c944-b098-48fb-ab75-0301dd99735a",
+            "195a1b0d-5423-46ff-a4d8-a562b8fc8674",
+            "ff3f5887-cb53-444f-aa0b-885b8d3388e1",
+            "cb01b8fe-474b-4e5e-aa0e-412983c065bb",
+            "a817d4bf-7d90-4ea4-a7a1-68fbc75544c6",
+            "ec9b8aaf-f9b6-4296-a063-43d351d21cb4",
+            "089ed092-ea08-4b75-a0ba-2dc7300eae91",
+            "8e082090-1f46-4779-a1d9-acb72ee27617",
+            "9d768fee-3914-4167-aabd-4ff934d30cd1",
+            "c8d936f7-10fb-4af8-aa6c-056d37e1a7e7",
+            "60792b2a-65cd-4136-a589-da4f81138252",
+            "7d41a262-8e89-4e4e-acbe-779addae8e68",
+            "a15f7a02-2d73-4201-a268-d22e58c2e671",
+            "f1afa4bd-e09b-4a8c-abb0-4a65e6f98182"
+          ],
+          "segments": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "floorName": "Aras Bawah",
+              "nodeIds": [
+                "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+                "008750cd-f63b-472d-acd8-5d9289e0b570",
+                "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+                "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+                "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+                "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+                "0581c944-b098-48fb-ab75-0301dd99735a"
+              ],
+              "points": [
+                {
+                  "x": 439,
+                  "y": 89
+                },
+                {
+                  "x": 439,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 244
+                },
+                {
+                  "x": 389,
+                  "y": 389
+                },
+                {
+                  "x": 389,
+                  "y": 434
+                },
+                {
+                  "x": 439,
+                  "y": 424
+                }
+              ]
+            },
+            {
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "block": "Blok B",
+              "level": 3,
+              "floorName": "Aras Tiga",
+              "nodeIds": [
+                "195a1b0d-5423-46ff-a4d8-a562b8fc8674",
+                "ff3f5887-cb53-444f-aa0b-885b8d3388e1",
+                "cb01b8fe-474b-4e5e-aa0e-412983c065bb",
+                "a817d4bf-7d90-4ea4-a7a1-68fbc75544c6",
+                "ec9b8aaf-f9b6-4296-a063-43d351d21cb4",
+                "089ed092-ea08-4b75-a0ba-2dc7300eae91",
+                "8e082090-1f46-4779-a1d9-acb72ee27617"
+              ],
+              "points": [
+                {
+                  "x": 214,
+                  "y": 544
+                },
+                {
+                  "x": 214,
+                  "y": 484
+                },
+                {
+                  "x": 324,
+                  "y": 484
+                },
+                {
+                  "x": 524,
+                  "y": 484
+                },
+                {
+                  "x": 674,
+                  "y": 484
+                },
+                {
+                  "x": 674,
+                  "y": 405
+                },
+                {
+                  "x": 674,
+                  "y": 350
+                }
+              ]
+            },
+            {
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "block": "Blok A",
+              "level": 2,
+              "floorName": "Aras Dua",
+              "nodeIds": [
+                "9d768fee-3914-4167-aabd-4ff934d30cd1",
+                "c8d936f7-10fb-4af8-aa6c-056d37e1a7e7",
+                "60792b2a-65cd-4136-a589-da4f81138252",
+                "7d41a262-8e89-4e4e-acbe-779addae8e68",
+                "a15f7a02-2d73-4201-a268-d22e58c2e671",
+                "f1afa4bd-e09b-4a8c-abb0-4a65e6f98182"
+              ],
+              "points": [
+                {
+                  "x": 131,
+                  "y": 355
+                },
+                {
+                  "x": 251,
+                  "y": 355
+                },
+                {
+                  "x": 311,
+                  "y": 338
+                },
+                {
+                  "x": 431,
+                  "y": 338
+                },
+                {
+                  "x": 556,
+                  "y": 338
+                },
+                {
+                  "x": 611.8,
+                  "y": 292
+                }
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "id": "step-start",
+              "kind": "start",
+              "instruction": "Start at Entrance from KK8 Bus Stop (Blok B, Aras Bawah).",
+              "shortLabel": "Start · Entrance from KK8 Bus Stop",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 89,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 0,
+              "landmark": "Entrance from KK8 Bus Stop"
+            },
+            {
+              "id": "step-walk-6",
+              "kind": "walk",
+              "instruction": "Walk toward Lift B passing AI4U Concourse, Blok B Central Concourse, DK1 & Lift Lobby, Lift B (~19 m).",
+              "shortLabel": "Walk to Lift B (19 m)",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 424,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 19,
+              "landmark": "Lift B"
+            },
+            {
+              "id": "step-lift-6",
+              "kind": "lift",
+              "instruction": "Take Lift B up to Aras Tiga (Blok B).",
+              "shortLabel": "Lift up → Aras Tiga",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 424,
+              "toFloorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "toBlock": "Blok B",
+              "toFloorName": "Aras Tiga",
+              "block": "Blok B",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 8,
+              "landmark": "Lift B"
+            },
+            {
+              "id": "step-walk-13",
+              "kind": "walk",
+              "instruction": "Walk toward LINK-B-TO-A (LINK-B-TO-A) passing Lift B Lobby, Stroustrup 1 Junction, Blok B East Staircase, Upper Inter-Block Bridge (LINK-B-TO-A) (~27 m).",
+              "shortLabel": "Walk to LINK-B-TO-A (LINK-B-TO-A) (27 m)",
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "x": 674,
+              "y": 350,
+              "block": "Blok B",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 27,
+              "landmark": "LINK-B-TO-A (LINK-B-TO-A)"
+            },
+            {
+              "id": "step-bridge-13",
+              "kind": "bridge",
+              "instruction": "Cross Upper Inter-Block Bridge (LINK-B-TO-A) from Blok B (Aras Tiga) to Blok A (Aras Dua).",
+              "shortLabel": "Cross bridge → Blok A · Aras Dua",
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "x": 674,
+              "y": 350,
+              "toFloorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "toBlock": "Blok A",
+              "toFloorName": "Aras Dua",
+              "block": "Blok A",
+              "floorName": "Aras Dua",
+              "distanceMeters": 20,
+              "landmark": "Upper Inter-Block Bridge (LINK-B-TO-A)"
+            },
+            {
+              "id": "step-walk-20",
+              "kind": "walk",
+              "instruction": "Walk toward MM1 (MM1) passing Bridge Landing (Blok A Aras Dua), CCNA Junction, Micro Labs Corridor, MM1 Junction (~21 m).",
+              "shortLabel": "Walk to MM1 (MM1) (21 m)",
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "x": 611.8,
+              "y": 292,
+              "block": "Blok A",
+              "floorName": "Aras Dua",
+              "distanceMeters": 21,
+              "landmark": "MM1 (MM1)"
+            },
+            {
+              "id": "step-arrive",
+              "kind": "arrive",
+              "instruction": "Arrive at MM1 (MM1) (Blok A, Aras Dua).",
+              "shortLabel": "Arrive · MM1 (MM1)",
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "x": 611.8,
+              "y": 292,
+              "block": "Blok A",
+              "floorName": "Aras Dua",
+              "distanceMeters": 0,
+              "landmark": "MM1 (MM1)"
+            }
+          ],
+          "totalDistanceMeters": 95,
+          "estimatedSeconds": 124,
+          "estimatedLabel": "3 min",
+          "floorChanges": 1,
+          "floorsTraversed": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "name": "Aras Bawah"
+            },
+            {
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "block": "Blok B",
+              "level": 3,
+              "name": "Aras Tiga"
+            },
+            {
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "block": "Blok A",
+              "level": 2,
+              "name": "Aras Dua"
+            }
+          ],
+          "usesStairs": false,
+          "usesLift": true,
+          "crossesBridge": true
+        }
+      }
+    },
+    {
+      "start": "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+      "destination": "39b26548-4702-40a6-a724-f2a21ec55fda",
+      "accessibleOnly": false,
+      "result": {
+        "ok": true,
+        "route": {
+          "nodeIds": [
+            "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+            "008750cd-f63b-472d-acd8-5d9289e0b570",
+            "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+            "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+            "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+            "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+            "7bfc21aa-3ab1-4034-a73c-77da79523623",
+            "30e64757-ef10-48ed-a4b9-54859ed89c48",
+            "fde1a6be-3c20-4512-a2a0-de841ceee30d",
+            "1a8c4aa1-cb96-4b93-a7f0-e4f7feff3e34",
+            "610cc83c-a5e3-4117-a110-9d2dc3051373",
+            "2f64796d-e889-41c1-a4a4-3b2e63090f84",
+            "c5855207-5301-406d-af10-ad16722332fb",
+            "81d1b33a-59ed-4350-a5a1-68abca62a0d2",
+            "8983add0-d6ca-4adf-a234-8d0a8eef2396",
+            "8d5d774b-fbbb-4f61-a99f-b2423a73f14e",
+            "82fb0ea6-8ca8-48c9-aece-fb16bbb09f30",
+            "39b26548-4702-40a6-a724-f2a21ec55fda"
+          ],
+          "segments": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "floorName": "Aras Bawah",
+              "nodeIds": [
+                "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+                "008750cd-f63b-472d-acd8-5d9289e0b570",
+                "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+                "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+                "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+                "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+                "7bfc21aa-3ab1-4034-a73c-77da79523623",
+                "30e64757-ef10-48ed-a4b9-54859ed89c48",
+                "fde1a6be-3c20-4512-a2a0-de841ceee30d",
+                "1a8c4aa1-cb96-4b93-a7f0-e4f7feff3e34",
+                "610cc83c-a5e3-4117-a110-9d2dc3051373",
+                "2f64796d-e889-41c1-a4a4-3b2e63090f84",
+                "c5855207-5301-406d-af10-ad16722332fb"
+              ],
+              "points": [
+                {
+                  "x": 439,
+                  "y": 89
+                },
+                {
+                  "x": 439,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 244
+                },
+                {
+                  "x": 389,
+                  "y": 389
+                },
+                {
+                  "x": 389,
+                  "y": 434
+                },
+                {
+                  "x": 389,
+                  "y": 464
+                },
+                {
+                  "x": 564,
+                  "y": 389
+                },
+                {
+                  "x": 564,
+                  "y": 454
+                },
+                {
+                  "x": 664,
+                  "y": 454
+                },
+                {
+                  "x": 772,
+                  "y": 454
+                },
+                {
+                  "x": 772,
+                  "y": 226
+                },
+                {
+                  "x": 944,
+                  "y": 226
+                }
+              ]
+            },
+            {
+              "floorId": "018a7d09-7f21-4d2a-aa7e-e386b1cec4d3",
+              "block": "Blok A",
+              "level": 0,
+              "floorName": "Aras Bawah",
+              "nodeIds": [
+                "81d1b33a-59ed-4350-a5a1-68abca62a0d2",
+                "8983add0-d6ca-4adf-a234-8d0a8eef2396",
+                "8d5d774b-fbbb-4f61-a99f-b2423a73f14e",
+                "82fb0ea6-8ca8-48c9-aece-fb16bbb09f30",
+                "39b26548-4702-40a6-a724-f2a21ec55fda"
+              ],
+              "points": [
+                {
+                  "x": 44,
+                  "y": 358
+                },
+                {
+                  "x": 154,
+                  "y": 358
+                },
+                {
+                  "x": 279,
+                  "y": 366
+                },
+                {
+                  "x": 279,
+                  "y": 496
+                },
+                {
+                  "x": 264,
+                  "y": 518.5
+                }
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "id": "step-start",
+              "kind": "start",
+              "instruction": "Start at Entrance from KK8 Bus Stop (Blok B, Aras Bawah).",
+              "shortLabel": "Start · Entrance from KK8 Bus Stop",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 89,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 0,
+              "landmark": "Entrance from KK8 Bus Stop"
+            },
+            {
+              "id": "step-walk-12",
+              "kind": "walk",
+              "instruction": "Walk toward Ground Walkway to Blok A passing AI4U Concourse, Blok B Central Concourse, DK1 & Lift Lobby, Blok B · Side Entrance, Blok B Main Foyer, MM6 East Corridor, Ground Walkway to Blok A (~54 m).",
+              "shortLabel": "Walk to Ground Walkway to Blok A (54 m)",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 944,
+              "y": 226,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 54,
+              "landmark": "Ground Walkway to Blok A"
+            },
+            {
+              "id": "step-bridge-12",
+              "kind": "bridge",
+              "instruction": "Cross Ground Walkway to Blok A from Blok B (Aras Bawah) to Blok A (Aras Bawah).",
+              "shortLabel": "Cross bridge → Blok A · Aras Bawah",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 944,
+              "y": 226,
+              "toFloorId": "018a7d09-7f21-4d2a-aa7e-e386b1cec4d3",
+              "toBlock": "Blok A",
+              "toFloorName": "Aras Bawah",
+              "block": "Blok A",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 9,
+              "landmark": "Ground Walkway to Blok A"
+            },
+            {
+              "id": "step-walk-18",
+              "kind": "walk",
+              "instruction": "Walk toward BK1 (BK1) passing BK1 Corridor (~16 m).",
+              "shortLabel": "Walk to BK1 (BK1) (16 m)",
+              "floorId": "018a7d09-7f21-4d2a-aa7e-e386b1cec4d3",
+              "x": 264,
+              "y": 518.5,
+              "block": "Blok A",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 16,
+              "landmark": "BK1 (BK1)"
+            },
+            {
+              "id": "step-arrive",
+              "kind": "arrive",
+              "instruction": "Arrive at BK1 (BK1) (Blok A, Aras Bawah).",
+              "shortLabel": "Arrive · BK1 (BK1)",
+              "floorId": "018a7d09-7f21-4d2a-aa7e-e386b1cec4d3",
+              "x": 264,
+              "y": 518.5,
+              "block": "Blok A",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 0,
+              "landmark": "BK1 (BK1)"
+            }
+          ],
+          "totalDistanceMeters": 79,
+          "estimatedSeconds": 76,
+          "estimatedLabel": "2 min",
+          "floorChanges": 0,
+          "floorsTraversed": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "name": "Aras Bawah"
+            },
+            {
+              "floorId": "018a7d09-7f21-4d2a-aa7e-e386b1cec4d3",
+              "block": "Blok A",
+              "level": 0,
+              "name": "Aras Bawah"
+            }
+          ],
+          "usesStairs": false,
+          "usesLift": false,
+          "crossesBridge": true
+        }
+      }
+    },
+    {
+      "start": "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+      "destination": "39b26548-4702-40a6-a724-f2a21ec55fda",
+      "accessibleOnly": true,
+      "result": {
+        "ok": false,
+        "reason": "no_path",
+        "message": "No step-free route is available between these points (Blok A has no lift and the ground inter-block walkway has steps). Try disabling the step-free filter."
+      }
+    },
+    {
+      "start": "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+      "destination": "d8f9c6e3-d13e-49c3-a139-648cbdaba267",
+      "accessibleOnly": false,
+      "result": {
+        "ok": true,
+        "route": {
+          "nodeIds": [
+            "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+            "008750cd-f63b-472d-acd8-5d9289e0b570",
+            "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+            "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+            "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+            "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+            "7bfc21aa-3ab1-4034-a73c-77da79523623",
+            "30e64757-ef10-48ed-a4b9-54859ed89c48",
+            "fde1a6be-3c20-4512-a2a0-de841ceee30d",
+            "1a8c4aa1-cb96-4b93-a7f0-e4f7feff3e34",
+            "610cc83c-a5e3-4117-a110-9d2dc3051373",
+            "2f64796d-e889-41c1-a4a4-3b2e63090f84",
+            "c5855207-5301-406d-af10-ad16722332fb",
+            "81d1b33a-59ed-4350-a5a1-68abca62a0d2",
+            "8983add0-d6ca-4adf-a234-8d0a8eef2396",
+            "8d5d774b-fbbb-4f61-a99f-b2423a73f14e",
+            "371b238b-23d7-4873-aa77-15e5f81c92a0",
+            "529a43a4-6059-4023-a1e1-8e853a174710",
+            "8527746a-18cc-4893-a6d1-e930bb032875",
+            "53914fcd-fd6a-47d3-a348-9e5a55efbb52",
+            "5d3d0529-5511-47d8-ae85-dc6f02365fd3",
+            "7de47fad-0aa7-419a-aff3-5d2da17fa572",
+            "89c8e8dd-0301-4748-a28a-288ad9361e28",
+            "12acaf7d-041b-4680-a292-0be0d351d4bd",
+            "d8f9c6e3-d13e-49c3-a139-648cbdaba267"
+          ],
+          "segments": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "floorName": "Aras Bawah",
+              "nodeIds": [
+                "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+                "008750cd-f63b-472d-acd8-5d9289e0b570",
+                "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+                "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+                "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+                "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+                "7bfc21aa-3ab1-4034-a73c-77da79523623",
+                "30e64757-ef10-48ed-a4b9-54859ed89c48",
+                "fde1a6be-3c20-4512-a2a0-de841ceee30d",
+                "1a8c4aa1-cb96-4b93-a7f0-e4f7feff3e34",
+                "610cc83c-a5e3-4117-a110-9d2dc3051373",
+                "2f64796d-e889-41c1-a4a4-3b2e63090f84",
+                "c5855207-5301-406d-af10-ad16722332fb"
+              ],
+              "points": [
+                {
+                  "x": 439,
+                  "y": 89
+                },
+                {
+                  "x": 439,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 244
+                },
+                {
+                  "x": 389,
+                  "y": 389
+                },
+                {
+                  "x": 389,
+                  "y": 434
+                },
+                {
+                  "x": 389,
+                  "y": 464
+                },
+                {
+                  "x": 564,
+                  "y": 389
+                },
+                {
+                  "x": 564,
+                  "y": 454
+                },
+                {
+                  "x": 664,
+                  "y": 454
+                },
+                {
+                  "x": 772,
+                  "y": 454
+                },
+                {
+                  "x": 772,
+                  "y": 226
+                },
+                {
+                  "x": 944,
+                  "y": 226
+                }
+              ]
+            },
+            {
+              "floorId": "018a7d09-7f21-4d2a-aa7e-e386b1cec4d3",
+              "block": "Blok A",
+              "level": 0,
+              "floorName": "Aras Bawah",
+              "nodeIds": [
+                "81d1b33a-59ed-4350-a5a1-68abca62a0d2",
+                "8983add0-d6ca-4adf-a234-8d0a8eef2396",
+                "8d5d774b-fbbb-4f61-a99f-b2423a73f14e",
+                "371b238b-23d7-4873-aa77-15e5f81c92a0",
+                "529a43a4-6059-4023-a1e1-8e853a174710",
+                "8527746a-18cc-4893-a6d1-e930bb032875"
+              ],
+              "points": [
+                {
+                  "x": 44,
+                  "y": 358
+                },
+                {
+                  "x": 154,
+                  "y": 358
+                },
+                {
+                  "x": 279,
+                  "y": 366
+                },
+                {
+                  "x": 402,
+                  "y": 366
+                },
+                {
+                  "x": 402,
+                  "y": 496
+                },
+                {
+                  "x": 404,
+                  "y": 511
+                }
+              ]
+            },
+            {
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "block": "Blok A",
+              "level": 2,
+              "floorName": "Aras Dua",
+              "nodeIds": [
+                "53914fcd-fd6a-47d3-a348-9e5a55efbb52"
+              ],
+              "points": [
+                {
+                  "x": 436,
+                  "y": 672
+                }
+              ]
+            },
+            {
+              "floorId": "9a414d99-0f71-4065-a53b-3c60e9fac500",
+              "block": "Blok A",
+              "level": 3,
+              "floorName": "Aras Tiga",
+              "nodeIds": [
+                "5d3d0529-5511-47d8-ae85-dc6f02365fd3",
+                "7de47fad-0aa7-419a-aff3-5d2da17fa572",
+                "89c8e8dd-0301-4748-a28a-288ad9361e28",
+                "12acaf7d-041b-4680-a292-0be0d351d4bd",
+                "d8f9c6e3-d13e-49c3-a139-648cbdaba267"
+              ],
+              "points": [
+                {
+                  "x": 411,
+                  "y": 672
+                },
+                {
+                  "x": 304,
+                  "y": 672
+                },
+                {
+                  "x": 404,
+                  "y": 727
+                },
+                {
+                  "x": 554,
+                  "y": 727
+                },
+                {
+                  "x": 594,
+                  "y": 754.5
+                }
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "id": "step-start",
+              "kind": "start",
+              "instruction": "Start at Entrance from KK8 Bus Stop (Blok B, Aras Bawah).",
+              "shortLabel": "Start · Entrance from KK8 Bus Stop",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 89,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 0,
+              "landmark": "Entrance from KK8 Bus Stop"
+            },
+            {
+              "id": "step-walk-12",
+              "kind": "walk",
+              "instruction": "Walk toward Ground Walkway to Blok A passing AI4U Concourse, Blok B Central Concourse, DK1 & Lift Lobby, Blok B · Side Entrance, Blok B Main Foyer, MM6 East Corridor, Ground Walkway to Blok A (~54 m).",
+              "shortLabel": "Walk to Ground Walkway to Blok A (54 m)",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 944,
+              "y": 226,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 54,
+              "landmark": "Ground Walkway to Blok A"
+            },
+            {
+              "id": "step-bridge-12",
+              "kind": "bridge",
+              "instruction": "Cross Ground Walkway to Blok A from Blok B (Aras Bawah) to Blok A (Aras Bawah).",
+              "shortLabel": "Cross bridge → Blok A · Aras Bawah",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 944,
+              "y": 226,
+              "toFloorId": "018a7d09-7f21-4d2a-aa7e-e386b1cec4d3",
+              "toBlock": "Blok A",
+              "toFloorName": "Aras Bawah",
+              "block": "Blok A",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 9,
+              "landmark": "Ground Walkway to Blok A"
+            },
+            {
+              "id": "step-walk-18",
+              "kind": "walk",
+              "instruction": "Walk toward Blok A Main Staircase passing BK1 Corridor, Blok A Central Lobby, Blok A Main Staircase (~21 m).",
+              "shortLabel": "Walk to Blok A Main Staircase (21 m)",
+              "floorId": "018a7d09-7f21-4d2a-aa7e-e386b1cec4d3",
+              "x": 404,
+              "y": 511,
+              "block": "Blok A",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 21,
+              "landmark": "Blok A Main Staircase"
+            },
+            {
+              "id": "step-stairs-18",
+              "kind": "stairs",
+              "instruction": "Take Blok A Main Staircase up to Aras Dua (Blok A).",
+              "shortLabel": "Stairs up → Aras Dua",
+              "floorId": "018a7d09-7f21-4d2a-aa7e-e386b1cec4d3",
+              "x": 404,
+              "y": 511,
+              "toFloorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "toBlock": "Blok A",
+              "toFloorName": "Aras Dua",
+              "block": "Blok A",
+              "floorName": "Aras Dua",
+              "distanceMeters": 6,
+              "landmark": "Blok A Main Staircase"
+            },
+            {
+              "id": "step-stairs-19",
+              "kind": "stairs",
+              "instruction": "Take Blok A Main Staircase up to Aras Tiga (Blok A).",
+              "shortLabel": "Stairs up → Aras Tiga",
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "x": 436,
+              "y": 672,
+              "toFloorId": "9a414d99-0f71-4065-a53b-3c60e9fac500",
+              "toBlock": "Blok A",
+              "toFloorName": "Aras Tiga",
+              "block": "Blok A",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 6,
+              "landmark": "Blok A Main Staircase"
+            },
+            {
+              "id": "step-walk-25",
+              "kind": "walk",
+              "instruction": "Walk toward BK2 (BK2) passing BS1 Foyer, BK2 Lobby (~17 m).",
+              "shortLabel": "Walk to BK2 (BK2) (17 m)",
+              "floorId": "9a414d99-0f71-4065-a53b-3c60e9fac500",
+              "x": 594,
+              "y": 754.5,
+              "block": "Blok A",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 17,
+              "landmark": "BK2 (BK2)"
+            },
+            {
+              "id": "step-arrive",
+              "kind": "arrive",
+              "instruction": "Arrive at BK2 (BK2) (Blok A, Aras Tiga).",
+              "shortLabel": "Arrive · BK2 (BK2)",
+              "floorId": "9a414d99-0f71-4065-a53b-3c60e9fac500",
+              "x": 594,
+              "y": 754.5,
+              "block": "Blok A",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 0,
+              "landmark": "BK2 (BK2)"
+            }
+          ],
+          "totalDistanceMeters": 112,
+          "estimatedSeconds": 153,
+          "estimatedLabel": "3 min",
+          "floorChanges": 2,
+          "floorsTraversed": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "name": "Aras Bawah"
+            },
+            {
+              "floorId": "018a7d09-7f21-4d2a-aa7e-e386b1cec4d3",
+              "block": "Blok A",
+              "level": 0,
+              "name": "Aras Bawah"
+            },
+            {
+              "floorId": "04d97633-4204-43d0-af0d-7eefa3b7d3d0",
+              "block": "Blok A",
+              "level": 2,
+              "name": "Aras Dua"
+            },
+            {
+              "floorId": "9a414d99-0f71-4065-a53b-3c60e9fac500",
+              "block": "Blok A",
+              "level": 3,
+              "name": "Aras Tiga"
+            }
+          ],
+          "usesStairs": true,
+          "usesLift": false,
+          "crossesBridge": true
+        }
+      }
+    },
+    {
+      "start": "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+      "destination": "d8f9c6e3-d13e-49c3-a139-648cbdaba267",
+      "accessibleOnly": true,
+      "result": {
+        "ok": false,
+        "reason": "no_path",
+        "message": "No step-free route is available between these points (Blok A has no lift and the ground inter-block walkway has steps). Try disabling the step-free filter."
+      }
+    },
+    {
+      "start": "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+      "destination": "876ab341-86f9-4b5b-aefd-e46ba2efc99a",
+      "accessibleOnly": false,
+      "result": {
+        "ok": true,
+        "route": {
+          "nodeIds": [
+            "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+            "008750cd-f63b-472d-acd8-5d9289e0b570",
+            "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+            "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+            "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+            "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+            "0581c944-b098-48fb-ab75-0301dd99735a",
+            "195a1b0d-5423-46ff-a4d8-a562b8fc8674",
+            "ff3f5887-cb53-444f-aa0b-885b8d3388e1",
+            "cb01b8fe-474b-4e5e-aa0e-412983c065bb",
+            "876ab341-86f9-4b5b-aefd-e46ba2efc99a"
+          ],
+          "segments": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "floorName": "Aras Bawah",
+              "nodeIds": [
+                "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+                "008750cd-f63b-472d-acd8-5d9289e0b570",
+                "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+                "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+                "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+                "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+                "0581c944-b098-48fb-ab75-0301dd99735a"
+              ],
+              "points": [
+                {
+                  "x": 439,
+                  "y": 89
+                },
+                {
+                  "x": 439,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 244
+                },
+                {
+                  "x": 389,
+                  "y": 389
+                },
+                {
+                  "x": 389,
+                  "y": 434
+                },
+                {
+                  "x": 439,
+                  "y": 424
+                }
+              ]
+            },
+            {
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "block": "Blok B",
+              "level": 3,
+              "floorName": "Aras Tiga",
+              "nodeIds": [
+                "195a1b0d-5423-46ff-a4d8-a562b8fc8674",
+                "ff3f5887-cb53-444f-aa0b-885b8d3388e1",
+                "cb01b8fe-474b-4e5e-aa0e-412983c065bb",
+                "876ab341-86f9-4b5b-aefd-e46ba2efc99a"
+              ],
+              "points": [
+                {
+                  "x": 214,
+                  "y": 544
+                },
+                {
+                  "x": 214,
+                  "y": 484
+                },
+                {
+                  "x": 324,
+                  "y": 484
+                },
+                {
+                  "x": 404,
+                  "y": 404
+                }
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "id": "step-start",
+              "kind": "start",
+              "instruction": "Start at Entrance from KK8 Bus Stop (Blok B, Aras Bawah).",
+              "shortLabel": "Start · Entrance from KK8 Bus Stop",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 89,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 0,
+              "landmark": "Entrance from KK8 Bus Stop"
+            },
+            {
+              "id": "step-walk-6",
+              "kind": "walk",
+              "instruction": "Walk toward Lift B passing AI4U Concourse, Blok B Central Concourse, DK1 & Lift Lobby, Lift B (~19 m).",
+              "shortLabel": "Walk to Lift B (19 m)",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 424,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 19,
+              "landmark": "Lift B"
+            },
+            {
+              "id": "step-lift-6",
+              "kind": "lift",
+              "instruction": "Take Lift B up to Aras Tiga (Blok B).",
+              "shortLabel": "Lift up → Aras Tiga",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 424,
+              "toFloorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "toBlock": "Blok B",
+              "toFloorName": "Aras Tiga",
+              "block": "Blok B",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 8,
+              "landmark": "Lift B"
+            },
+            {
+              "id": "step-walk-11",
+              "kind": "walk",
+              "instruction": "Walk toward STROUSTRUP-1 (STROUSTRUP-1) passing Lift B Lobby, Stroustrup 1 Junction (~12 m).",
+              "shortLabel": "Walk to STROUSTRUP-1 (STROUSTRUP-1) (12 m)",
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "x": 404,
+              "y": 404,
+              "block": "Blok B",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 12,
+              "landmark": "STROUSTRUP-1 (STROUSTRUP-1)"
+            },
+            {
+              "id": "step-arrive",
+              "kind": "arrive",
+              "instruction": "Arrive at STROUSTRUP-1 (STROUSTRUP-1) (Blok B, Aras Tiga).",
+              "shortLabel": "Arrive · STROUSTRUP-1 (STROUSTRUP-1)",
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "x": 404,
+              "y": 404,
+              "block": "Blok B",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 0,
+              "landmark": "STROUSTRUP-1 (STROUSTRUP-1)"
+            }
+          ],
+          "totalDistanceMeters": 38,
+          "estimatedSeconds": 67,
+          "estimatedLabel": "2 min",
+          "floorChanges": 1,
+          "floorsTraversed": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "name": "Aras Bawah"
+            },
+            {
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "block": "Blok B",
+              "level": 3,
+              "name": "Aras Tiga"
+            }
+          ],
+          "usesStairs": false,
+          "usesLift": true,
+          "crossesBridge": false
+        }
+      }
+    },
+    {
+      "start": "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+      "destination": "876ab341-86f9-4b5b-aefd-e46ba2efc99a",
+      "accessibleOnly": true,
+      "result": {
+        "ok": true,
+        "route": {
+          "nodeIds": [
+            "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+            "008750cd-f63b-472d-acd8-5d9289e0b570",
+            "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+            "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+            "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+            "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+            "0581c944-b098-48fb-ab75-0301dd99735a",
+            "195a1b0d-5423-46ff-a4d8-a562b8fc8674",
+            "ff3f5887-cb53-444f-aa0b-885b8d3388e1",
+            "cb01b8fe-474b-4e5e-aa0e-412983c065bb",
+            "876ab341-86f9-4b5b-aefd-e46ba2efc99a"
+          ],
+          "segments": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "floorName": "Aras Bawah",
+              "nodeIds": [
+                "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+                "008750cd-f63b-472d-acd8-5d9289e0b570",
+                "af226579-bcb8-4a52-aedc-44fd2e22a00d",
+                "c6bcd634-5156-4e3f-a00d-9d43a50b1cd5",
+                "edd066f6-b54e-4ee6-aaf5-b65248fcbdbd",
+                "fd1b637e-db8b-4c57-af99-56178a1bb30b",
+                "0581c944-b098-48fb-ab75-0301dd99735a"
+              ],
+              "points": [
+                {
+                  "x": 439,
+                  "y": 89
+                },
+                {
+                  "x": 439,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 119
+                },
+                {
+                  "x": 389,
+                  "y": 244
+                },
+                {
+                  "x": 389,
+                  "y": 389
+                },
+                {
+                  "x": 389,
+                  "y": 434
+                },
+                {
+                  "x": 439,
+                  "y": 424
+                }
+              ]
+            },
+            {
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "block": "Blok B",
+              "level": 3,
+              "floorName": "Aras Tiga",
+              "nodeIds": [
+                "195a1b0d-5423-46ff-a4d8-a562b8fc8674",
+                "ff3f5887-cb53-444f-aa0b-885b8d3388e1",
+                "cb01b8fe-474b-4e5e-aa0e-412983c065bb",
+                "876ab341-86f9-4b5b-aefd-e46ba2efc99a"
+              ],
+              "points": [
+                {
+                  "x": 214,
+                  "y": 544
+                },
+                {
+                  "x": 214,
+                  "y": 484
+                },
+                {
+                  "x": 324,
+                  "y": 484
+                },
+                {
+                  "x": 404,
+                  "y": 404
+                }
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "id": "step-start",
+              "kind": "start",
+              "instruction": "Start at Entrance from KK8 Bus Stop (Blok B, Aras Bawah).",
+              "shortLabel": "Start · Entrance from KK8 Bus Stop",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 89,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 0,
+              "landmark": "Entrance from KK8 Bus Stop"
+            },
+            {
+              "id": "step-walk-6",
+              "kind": "walk",
+              "instruction": "Walk toward Lift B passing AI4U Concourse, Blok B Central Concourse, DK1 & Lift Lobby, Lift B (~19 m).",
+              "shortLabel": "Walk to Lift B (19 m)",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 424,
+              "block": "Blok B",
+              "floorName": "Aras Bawah",
+              "distanceMeters": 19,
+              "landmark": "Lift B"
+            },
+            {
+              "id": "step-lift-6",
+              "kind": "lift",
+              "instruction": "Take Lift B up to Aras Tiga (Blok B).",
+              "shortLabel": "Lift up → Aras Tiga",
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "x": 439,
+              "y": 424,
+              "toFloorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "toBlock": "Blok B",
+              "toFloorName": "Aras Tiga",
+              "block": "Blok B",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 8,
+              "landmark": "Lift B"
+            },
+            {
+              "id": "step-walk-11",
+              "kind": "walk",
+              "instruction": "Walk toward STROUSTRUP-1 (STROUSTRUP-1) passing Lift B Lobby, Stroustrup 1 Junction (~12 m).",
+              "shortLabel": "Walk to STROUSTRUP-1 (STROUSTRUP-1) (12 m)",
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "x": 404,
+              "y": 404,
+              "block": "Blok B",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 12,
+              "landmark": "STROUSTRUP-1 (STROUSTRUP-1)"
+            },
+            {
+              "id": "step-arrive",
+              "kind": "arrive",
+              "instruction": "Arrive at STROUSTRUP-1 (STROUSTRUP-1) (Blok B, Aras Tiga).",
+              "shortLabel": "Arrive · STROUSTRUP-1 (STROUSTRUP-1)",
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "x": 404,
+              "y": 404,
+              "block": "Blok B",
+              "floorName": "Aras Tiga",
+              "distanceMeters": 0,
+              "landmark": "STROUSTRUP-1 (STROUSTRUP-1)"
+            }
+          ],
+          "totalDistanceMeters": 38,
+          "estimatedSeconds": 67,
+          "estimatedLabel": "2 min",
+          "floorChanges": 1,
+          "floorsTraversed": [
+            {
+              "floorId": "120c6455-abf5-417a-a507-7fb95415ed46",
+              "block": "Blok B",
+              "level": 0,
+              "name": "Aras Bawah"
+            },
+            {
+              "floorId": "dc7ba2d9-6bf0-4774-a589-958db0a336b3",
+              "block": "Blok B",
+              "level": 3,
+              "name": "Aras Tiga"
+            }
+          ],
+          "usesStairs": false,
+          "usesLift": true,
+          "crossesBridge": false
+        }
+      }
+    }
+  ],
+  "ranking": [
+    {
+      "nodeId": "81d1b33a-59ed-4350-a5a1-68abca62a0d2",
+      "label": "Ground Walkway to Blok B",
+      "block": "Blok A",
+      "floorName": "Aras Bawah",
+      "estimatedSeconds": 65,
+      "estimatedLabel": "2 min",
+      "totalDistanceMeters": 48,
+      "floorChanges": 1,
+      "usesLift": false,
+      "crossesBridge": false
+    },
+    {
+      "nodeId": "dd13faf1-55b1-4f70-a28f-007b157cc8d9",
+      "label": "Blok A · Side Exit",
+      "block": "Blok A",
+      "floorName": "Aras Bawah",
+      "estimatedSeconds": 65,
+      "estimatedLabel": "2 min",
+      "totalDistanceMeters": 48,
+      "floorChanges": 1,
+      "usesLift": false,
+      "crossesBridge": false
+    },
+    {
+      "nodeId": "21132da3-149e-44ea-a169-58fe48d43d1a",
+      "label": "Blok A · Main Entrance",
+      "block": "Blok A",
+      "floorName": "Aras Bawah",
+      "estimatedSeconds": 65,
+      "estimatedLabel": "2 min",
+      "totalDistanceMeters": 48,
+      "floorChanges": 1,
+      "usesLift": false,
+      "crossesBridge": false
+    },
+    {
+      "nodeId": "c5855207-5301-406d-af10-ad16722332fb",
+      "label": "Ground Walkway to Blok A",
+      "block": "Blok B",
+      "floorName": "Aras Bawah",
+      "estimatedSeconds": 82,
+      "estimatedLabel": "2 min",
+      "totalDistanceMeters": 57,
+      "floorChanges": 1,
+      "usesLift": false,
+      "crossesBridge": true
+    },
+    {
+      "nodeId": "6ba081e5-8888-4907-aacb-e9689f97d8f3",
+      "label": "Blok B · Main Entrance",
+      "block": "Blok B",
+      "floorName": "Aras Bawah",
+      "estimatedSeconds": 102,
+      "estimatedLabel": "2 min",
+      "totalDistanceMeters": 80,
+      "floorChanges": 1,
+      "usesLift": false,
+      "crossesBridge": true
+    },
+    {
+      "nodeId": "7bfc21aa-3ab1-4034-a73c-77da79523623",
+      "label": "Blok B · Side Entrance",
+      "block": "Blok B",
+      "floorName": "Aras Bawah",
+      "estimatedSeconds": 112,
+      "estimatedLabel": "2 min",
+      "totalDistanceMeters": 80,
+      "floorChanges": 1,
+      "usesLift": true,
+      "crossesBridge": true
+    },
+    {
+      "nodeId": "bdcdf4b0-c1f6-4faa-a7f9-4f078e97c991",
+      "label": "Entrance from KK8 Bus Stop",
+      "block": "Blok B",
+      "floorName": "Aras Bawah",
+      "estimatedSeconds": 124,
+      "estimatedLabel": "3 min",
+      "totalDistanceMeters": 95,
+      "floorChanges": 1,
+      "usesLift": true,
+      "crossesBridge": true
+    }
+  ]
+}

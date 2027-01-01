@@ -1,97 +1,156 @@
-// Application routing contracts, not database row types. Distances are metres;
-// coordinates are SVG units with x increasing right and y increasing down.
-export const NAVIGATION_NODE_KINDS = [
-  "room_door",
-  "corridor",
-  "junction",
-  "stairs",
-  "lift",
-  "entrance",
-  "block_connector",
-  "qr_checkpoint",
-] as const;
+export type RoutingConfiguration = {
+  walkingSpeedMps: number;
+  stairsPenaltySeconds: number;
+  liftPenaltySeconds: number;
+  bridgePenaltySeconds: number;
+};
+export type NodeType =
+  | "room_door"
+  | "corridor"
+  | "junction"
+  | "stairs"
+  | "lift"
+  | "entrance"
+  | "block_connector"
+  | "qr_checkpoint";
 
 export type NavigationFloor = {
   id: string;
   block: string;
   level: number;
-  name: string;
+  name: string | null;
+  svg_path: string;
+  svg_width: number | null;
+  svg_height: number | null;
 };
 
 export type NavigationNode = {
   id: string;
-  floorId: string;
+  floor_id: string;
   x: number;
   y: number;
-  kind: (typeof NAVIGATION_NODE_KINDS)[number];
-  landmarkLabel?: string | null;
+  node_type: NodeType;
+  landmark_label: string | null;
 };
 
 export type NavigationEdge = {
   id: string;
-  fromNodeId: string;
-  toNodeId: string;
-  distanceMeters: number;
-  bidirectional?: boolean;
+  from_node_id: string;
+  to_node_id: string;
+  distance: number;
+  is_bidirectional: boolean;
+};
+
+export type QrCheckpointRecord = {
+  id: string;
+  code: string;
+  node_id: string;
+  label: string | null;
+};
+
+export type NavigationRoom = {
+  id: string;
+  code: string;
+  name: string | null;
+  name_ms: string | null;
+  name_en: string | null;
+  block: string;
+  floor_id: string;
+  room_type: string;
+  is_bookable?: boolean;
+  is_blocked?: boolean;
+  block_reason?: string | null;
+  graph_node_id: string | null;
+  svg_element_id: string | null;
+  floor: {
+    id: string;
+    block: string;
+    level: number;
+    name: string | null;
+  } | null;
 };
 
 export type NavigationGraphData = {
-  floors: readonly NavigationFloor[];
-  nodes: readonly NavigationNode[];
-  edges: readonly NavigationEdge[];
+  floors: NavigationFloor[];
+  nodes: NavigationNode[];
+  edges: NavigationEdge[];
+  rooms?: Pick<NavigationRoom, "code" | "name_ms" | "name" | "graph_node_id">[];
 };
-
-export type ResolvedNavigationNode = NavigationNode & {
-  floor: NavigationFloor;
-};
-
-export type TraversalKind = "walk" | "stairs" | "lift" | "bridge";
 
 export type RoutingOptions = {
-  walkingSpeedMetersPerSecond: number;
-  stairsPenaltySeconds: number;
-  liftPenaltySeconds: number;
-};
-
-export type RouteLeg = {
-  edgeId: string;
-  fromNodeId: string;
-  toNodeId: string;
-  fromFloorId: string;
-  toFloorId: string;
-  kind: TraversalKind;
-  distanceMeters: number;
-  estimatedSeconds: number;
+  accessibleOnly?: boolean;
+  configuration?: Partial<RoutingConfiguration>;
+  validationMode?: "strict" | "tolerant";
 };
 
 export type RouteFloorSegment = {
   floorId: string;
-  points: { nodeId: string; x: number; y: number }[];
-};
-
-export type DirectionKind =
-  TraversalKind | "turn_left" | "turn_right" | "turn_around" | "arrive";
-
-export type DirectionStep = Omit<RouteLeg, "edgeId" | "kind"> & {
-  kind: DirectionKind;
-  instruction: string;
-};
-
-export type NavigationRoute = {
+  block: string;
+  level: number;
+  floorName: string;
   nodeIds: string[];
-  legs: RouteLeg[];
-  segments: RouteFloorSegment[];
-  totalDistanceMeters: number;
-  estimatedWalkingSeconds: number;
-  directions: DirectionStep[];
+  points: Array<{ x: number; y: number }>;
 };
 
-export type RouteResult =
-  | { ok: true; route: NavigationRoute }
+export type DirectionStepKind =
+  "start" | "walk" | "stairs" | "lift" | "bridge" | "arrive";
+
+export type DirectionStep = {
+  id: string;
+  kind: DirectionStepKind;
+  instruction: string;
+  shortLabel?: string;
+  floorId: string;
+  x: number;
+  y: number;
+  toFloorId?: string;
+  toBlock?: string;
+  toFloorName?: string;
+  block: string;
+  floorName: string;
+  distanceMeters: number;
+  landmark?: string;
+};
+
+export type ComputedRoute = {
+  nodeIds: string[];
+  segments: RouteFloorSegment[];
+  steps: DirectionStep[];
+  totalDistanceMeters: number;
+  estimatedSeconds: number;
+  estimatedLabel: string;
+  floorChanges: number;
+  floorsTraversed: Array<{
+    floorId: string;
+    block: string;
+    level: number;
+    name: string;
+  }>;
+  usesStairs: boolean;
+  usesLift: boolean;
+  crossesBridge: boolean;
+};
+
+export type RankedEntranceOption = {
+  nodeId: string;
+  label: string;
+  block: string;
+  floorName: string;
+  estimatedSeconds: number;
+  estimatedLabel: string;
+  totalDistanceMeters: number;
+  floorChanges: number;
+  usesLift: boolean;
+  crossesBridge: boolean;
+};
+
+export type RouteComputationResult =
+  | {
+      ok: true;
+      route: ComputedRoute;
+    }
   | {
       ok: false;
-      error: {
-        code: "unknown_start" | "unknown_destination" | "no_route";
-        message: string;
-      };
+      reason: "missing_start" | "missing_destination" | "no_path";
+      message: string;
     };

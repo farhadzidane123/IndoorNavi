@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 905 836" width="905" height="836" data-block="Blok A" data-level="2" data-floor="Aras Dua">
+  <defs>
+    <pattern id="grid-A2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="905" height="836" fill="#0f0c1a" rx="16"/>
+  <rect width="905" height="836" fill="url(#grid-A2)" rx="16"/>
+  <g id="layer-slab">
+    <polygon points="61,44 786,44 786,272 861,272 861,407 786,407 786,792 61,792 61,472 44,472 44,382 61,382" fill="#171326" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g id="layer-corridors" stroke="rgba(148,163,184,0.16)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5">
+    <line x1="131" y1="355" x2="71" y2="355"/>
+    <line x1="131" y1="355" x2="251" y2="355"/>
+    <line x1="251" y1="355" x2="311" y2="338"/>
+    <line x1="311" y1="338" x2="431" y2="338"/>
+    <line x1="431" y1="338" x2="556" y2="338"/>
+    <line x1="556" y1="338" x2="786" y2="338"/>
+    <line x1="311" y1="338" x2="311" y2="537"/>
+    <line x1="311" y1="537" x2="431" y2="537"/>
+    <line x1="431" y1="537" x2="556" y2="537"/>
+    <line x1="556" y1="338" x2="556" y2="537"/>
+    <line x1="556" y1="537" x2="541" y2="672"/>
+    <line x1="541" y1="672" x2="436" y2="672"/>
+    <line x1="541" y1="672" x2="431" y2="712"/>
+    <line x1="431" y1="712" x2="281" y2="712"/>
+    <line x1="431" y1="712" x2="556" y2="712"/>
+  </g>
+  <g id="layer-rooms">
+    <g id="room-CCNA" data-room-code="CCNA" data-category="lab" class="fin-room-shape">
+      <polygon points="66,44 286,44 286,297 66,297" fill="#1e3a5f" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="253" cy="297" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
+      <text x="176" y="174" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">CCNA</text>
+    </g>
+    <g id="room-MM2" data-room-code="MM2" data-category="lab" class="fin-room-shape">
+      <polygon points="331,44 433,44 433,282 331,282" fill="#1e3a5f" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="382" cy="282" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
+      <text x="382" y="166.5" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">MM2</text>
+    </g>
+    <g id="room-LAB-ADVANCED" data-room-code="LAB-ADVANCED" data-category="lab" class="fin-room-shape">
+      <polygon points="436,44 538,44 538,282 436,282" fill="#1e3a5f" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="487" cy="282" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
+      <text x="487" y="166.5" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">LAB-ADV</text>
+    </g>
+    <g id="room-MM1" data-room-code="MM1" data-category="lab" class="fin-room-shape">
+      <polygon points="581,44 786,44 786,292 581,292" fill="#1e3a5f" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="611.8" cy="292" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
+      <text x="683.5" y="171.5" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">MM1</text>
+    </g>
+    <g id="room-LINK-A-TO-B" data-room-code="LINK-A-TO-B" data-category="bridge" class="fin-room-shape">
+      <polygon points="71,332 286,332 286,382 71,382" fill="#3b1d6e" fill-opacity="0.45" stroke="#c084fc" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+      <g class="fin-railing" pointer-events="none">
+        <line x1="75" y1="336" x2="282" y2="336" stroke="#e9d5ff" stroke-width="2.4"/>
+        <line x1="75" y1="378" x2="282" y2="378" stroke="#e9d5ff" stroke-width="2.4"/>
+        <circle cx="79.0" cy="336" r="2.4" fill="#ffffff"/>
+        <circle cx="79.0" cy="378" r="2.4" fill="#ffffff"/>
+        <circle cx="103.0" cy="336" r="2.4" fill="#ffffff"/>
+        <circle cx="103.0" cy="378" r="2.4" fill="#ffffff"/>
+        <circle cx="127.0" cy="336" r="2.4" fill="#ffffff"/>
+        <circle cx="127.0" cy="378" r="2.4" fill="#ffffff"/>
+        <circle cx="151.0" cy="336" r="2.4" fill="#ffffff"/>
+        <circle cx="151.0" cy="378" r="2.4" fill="#ffffff"/>
+        <circle cx="175.0" cy="336" r="2.4" fill="#ffffff"/>
+        <circle cx="175.0" cy="378" r="2.4" fill="#ffffff"/>
+        <circle cx="199.0" cy="336" r="2.4" fill="#ffffff"/>
+        <circle cx="199.0" cy="378" r="2.4" fill="#ffffff"/>
+        <circle cx="223.0" cy="336" r="2.4" fill="#ffffff"/>
+        <circle cx="223.0" cy="378" r="2.4" fill="#ffffff"/>
+        <circle cx="247.0" cy="336" r="2.4" fill="#ffffff"/>
+        <circle cx="247.0" cy="378" r="2.4" fill="#ffffff"/>
+        <circle cx="271.0" cy="336" r="2.4" fill="#ffffff"/>
+        <circle cx="271.0" cy="378" r="2.4" fill="#ffffff"/>
+      </g>
+      <text x="178.5" y="360.5" text-anchor="middle" fill="#f3e8ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" pointer-events="none">LINK-A-TO-B</text>
+    </g>
+    <g id="room-PG-LOUNGE" data-room-code="PG-LOUNGE" data-category="social" class="fin-room-shape">
+      <polygon points="86,387 286,387 286,652 86,652" fill="#16423c" fill-opacity="0.9" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="266" cy="387" r="3.2" fill="#f8fafc" stroke="#34d399" stroke-width="1.2"/>
+      <circle cx="286" cy="532.8" r="3.2" fill="#f8fafc" stroke="#34d399" stroke-width="1.2"/>
+      <text x="186" y="523" text-anchor="middle" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">PG-LOUNGE</text>
+    </g>
+    <g data-landmark="West Stairs" data-category="circulation" class="fin-landmark-shape">
+      <polygon points="44,382 86,382 86,472 44,472" fill="#78350f" fill-opacity="0.92" stroke="#fbbf24" stroke-width="2.8" stroke-linejoin="round"/>
+      <g stroke="#fde68a" stroke-opacity="0.72" stroke-width="1.4" pointer-events="none">
+        <line x1="48" y1="397" x2="82" y2="397"/>
+        <line x1="48" y1="412" x2="82" y2="412"/>
+        <line x1="48" y1="427" x2="82" y2="427"/>
+        <line x1="48" y1="442" x2="82" y2="442"/>
+        <line x1="48" y1="457" x2="82" y2="457"/>
+        <line x1="48" y1="385" x2="48" y2="469" stroke="#ffffff" stroke-width="2.2"/>
+        <line x1="82" y1="385" x2="82" y2="469" stroke="#ffffff" stroke-width="2.2"/>
+      </g>
+      <path d="M 56 425 h 5 v -4 h 5 v -4 h 5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="65" y="436" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">West Stairs</text>
+    </g>
+    <g data-landmark="East Stairs" data-category="circulation" class="fin-landmark-shape">
+      <polygon points="786,272 861,272 861,407 786,407" fill="#78350f" fill-opacity="0.92" stroke="#fbbf24" stroke-width="2.8" stroke-linejoin="round"/>
+      <g stroke="#fde68a" stroke-opacity="0.72" stroke-width="1.4" pointer-events="none">
+        <line x1="790" y1="287" x2="857" y2="287"/>
+        <line x1="790" y1="302" x2="857" y2="302"/>
+        <line x1="790" y1="317" x2="857" y2="317"/>
+        <line x1="790" y1="332" x2="857" y2="332"/>
+        <line x1="790" y1="347" x2="857" y2="347"/>
+        <line x1="790" y1="362" x2="857" y2="362"/>
+        <line x1="790" y1="377" x2="857" y2="377"/>
+        <line x1="790" y1="392" x2="857" y2="392"/>
+        <line x1="790" y1="275" x2="790" y2="404" stroke="#ffffff" stroke-width="2.2"/>
+        <line x1="857" y1="275" x2="857" y2="404" stroke="#ffffff" stroke-width="2.2"/>
+      </g>
+      <path d="M 814.5 337.5 h 5 v -4 h 5 v -4 h 5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="823.5" y="348.5" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">East Stairs</text>
+    </g>
+    <g data-landmark="Void" data-category="circulation" class="fin-landmark-shape">
+      <polygon points="338,369 529,369 529,515 338,515" fill="#090712" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+      <g class="fin-railing" pointer-events="none">
+        <rect x="342" y="373" width="183" height="138" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <circle cx="344.0" cy="373" r="2.2" fill="#e2e8f0"/>
+        <circle cx="344.0" cy="511" r="2.2" fill="#e2e8f0"/>
+        <circle cx="370.0" cy="373" r="2.2" fill="#e2e8f0"/>
+        <circle cx="370.0" cy="511" r="2.2" fill="#e2e8f0"/>
+        <circle cx="396.0" cy="373" r="2.2" fill="#e2e8f0"/>
+        <circle cx="396.0" cy="511" r="2.2" fill="#e2e8f0"/>
+        <circle cx="422.0" cy="373" r="2.2" fill="#e2e8f0"/>
+        <circle cx="422.0" cy="511" r="2.2" fill="#e2e8f0"/>
+        <circle cx="448.0" cy="373" r="2.2" fill="#e2e8f0"/>
+        <circle cx="448.0" cy="511" r="2.2" fill="#e2e8f0"/>
+        <circle cx="474.0" cy="373" r="2.2" fill="#e2e8f0"/>
+        <circle cx="474.0" cy="511" r="2.2" fill="#e2e8f0"/>
+        <circle cx="500.0" cy="373" r="2.2" fill="#e2e8f0"/>
+        <circle cx="500.0" cy="511" r="2.2" fill="#e2e8f0"/>
+        <circle cx="342" cy="389.0" r="2.2" fill="#e2e8f0"/>
+        <circle cx="525" cy="389.0" r="2.2" fill="#e2e8f0"/>
+        <circle cx="342" cy="415.0" r="2.2" fill="#e2e8f0"/>
+        <circle cx="525" cy="415.0" r="2.2" fill="#e2e8f0"/>
+        <circle cx="342" cy="441.0" r="2.2" fill="#e2e8f0"/>
+        <circle cx="525" cy="441.0" r="2.2" fill="#e2e8f0"/>
+        <circle cx="342" cy="467.0" r="2.2" fill="#e2e8f0"/>
+        <circle cx="525" cy="467.0" r="2.2" fill="#e2e8f0"/>
+        <circle cx="342" cy="493.0" r="2.2" fill="#e2e8f0"/>
+        <circle cx="525" cy="493.0" r="2.2" fill="#e2e8f0"/>
+      </g>
+      <text x="433.5" y="445.5" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">Void</text>
+    </g>
+    <g data-landmark="Main Stairs" data-category="circulation" class="fin-landmark-shape">
+      <polygon points="391,562 481,562 481,660 391,660" fill="#78350f" fill-opacity="0.92" stroke="#fbbf24" stroke-width="2.8" stroke-linejoin="round"/>
+      <g stroke="#fde68a" stroke-opacity="0.72" stroke-width="1.4" pointer-events="none">
+        <line x1="395" y1="576" x2="477" y2="576"/>
+        <line x1="395" y1="590" x2="477" y2="590"/>
+        <line x1="395" y1="604" x2="477" y2="604"/>
+        <line x1="395" y1="618" x2="477" y2="618"/>
+        <line x1="395" y1="632" x2="477" y2="632"/>
+        <line x1="395" y1="646" x2="477" y2="646"/>
+        <line x1="395" y1="565" x2="395" y2="657" stroke="#ffffff" stroke-width="2.2"/>
+        <line x1="477" y1="565" x2="477" y2="657" stroke="#ffffff" stroke-width="2.2"/>
+      </g>
+      <path d="M 427 609 h 5 v -4 h 5 v -4 h 5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="436" y="620" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">Main Stairs</text>
+    </g>
+    <g data-landmark="Foyer" data-category="circulation" class="fin-landmark-shape">
+      <polygon points="336,662 531,662 531,787 336,787" fill="#1f2437" fill-opacity="0.45" stroke="#64748b" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="5 4"/>
+      <text x="433.5" y="728" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">Foyer</text>
+    </g>
+    <g data-landmark="Ladies' Toilet" data-category="amenity" class="fin-landmark-shape">
+      <polygon points="66,654 166,654 166,712 66,712" fill="#4c1d3d" fill-opacity="0.62" stroke="#f472b6" stroke-width="1.25" stroke-linejoin="round"/>
+      <circle cx="166" cy="683" r="3.2" fill="#f8fafc" stroke="#f472b6" stroke-width="1.2"/>
+      <text x="116" y="686.5" text-anchor="middle" fill="#fce7f3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="500" pointer-events="none">Ladies' Toilet</text>
+    </g>
+    <g id="room-BILIK-TEKNIKAL-A" data-room-code="BILIK-TEKNIKAL-A" data-category="service" class="fin-room-shape">
+      <polygon points="169,654 251,654 251,708 169,708" fill="#2b2a3b" fill-opacity="0.9" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="251" cy="681" r="3.2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="210" y="684.5" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">TEKNIKAL-A</text>
+    </g>
+    <g id="room-SURAU-P" data-room-code="SURAU-P" data-category="amenity" class="fin-room-shape">
+      <polygon points="66,712 216,712 216,792 66,792" fill="#4c1d3d" fill-opacity="0.9" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="201" cy="712" r="3.2" fill="#f8fafc" stroke="#f472b6" stroke-width="1.2"/>
+      <text x="141" y="755.5" text-anchor="middle" fill="#fce7f3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">SURAU-P</text>
+    </g>
+    <g id="room-LAB-COMP-TECH" data-room-code="LAB-COMP-TECH" data-category="lab" class="fin-room-shape">
+      <polygon points="576,387 786,387 786,547 576,547" fill="#1e3a5f" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="576" cy="467" r="3.2" fill="#f8fafc" stroke="#60a5fa" stroke-width="1.2"/>
+      <text x="681" y="470.5" text-anchor="middle" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" pointer-events="none">LAB-COMP-TECH</text>
+    </g>
+    <g id="room-PEKOM" data-room-code="PEKOM" data-category="social" class="fin-room-shape">
+      <polygon points="576,547 786,547 786,672 576,672" fill="#16423c" fill-opacity="0.9" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="576" cy="609.5" r="3.2" fill="#f8fafc" stroke="#34d399" stroke-width="1.2"/>
+      <text x="681" y="613" text-anchor="middle" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" pointer-events="none">PEKOM</text>
+    </g>
+    <g id="room-STAFF-LOUNGE" data-room-code="STAFF-LOUNGE" data-category="social" class="fin-room-shape">
+      <polygon points="576,672 786,672 786,792 576,792" fill="#16423c" fill-opacity="0.9" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="576" cy="732" r="3.2" fill="#f8fafc" stroke="#34d399" stroke-width="1.2"/>
+      <text x="681" y="735.5" text-anchor="middle" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" pointer-events="none">STAFF-LOUNGE</text>
+    </g>
+  </g>
+  <g id="layer-entrances">
+    <circle cx="131" cy="355" r="5.5" fill="#c084fc" fill-opacity="0.25" stroke="#c084fc" stroke-width="2"/>
+  </g>
+  <g id="layer-compass" transform="translate(877, 28)" opacity="0.7">
+    <circle r="14" fill="#171422" stroke="#475569" stroke-width="1.2"/>
+    <path d="M 0 -9 L 4 4 L 0 1 L -4 4 Z" fill="#a78bfa"/>
+    <text x="0" y="12" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" font-weight="700">N</text>
+  </g>
+</svg>
